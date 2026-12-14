@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/characters/dog/dog.gd" id="1_dog"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dog"]
+radius = 3.0
+
+[node name="Dog" type="CharacterBody2D"]
+collision_layer = 0
+script = ExtResource("1_dog")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_dog")
+
+[node name="BarkLabel" type="Label" parent="."]
+z_index = 10
+offset_left = -20.0
+offset_top = -26.0
+offset_right = 20.0
+offset_bottom = -14.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Woof!"
+horizontal_alignment = 1
