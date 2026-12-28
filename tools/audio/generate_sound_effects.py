@@ -1,4 +1,4 @@
-"""Generates the placeholder sound effects: bow, arrow and slime.
+"""Generates the placeholder sound effects: bow, arrow, slime, doors, wind, leaves and fire.
 
 Run from the repo root:  python3 tools/audio/generate_sound_effects.py
 Writes WAVs into skybloom-game/assets/Sounds/. Needs numpy.
@@ -36,10 +36,11 @@ def tone(hz):
     return np.sin(2 * np.pi * np.cumsum(hz) / RATE)
 
 
-def save(name, sound, volume):
+def save(name, sound, volume, loops=False):
     sound = sound / np.max(np.abs(sound)) * volume
-    fade = min(len(sound) // 4, int(RATE * 0.01))  # no click at the end
-    sound[-fade:] *= np.linspace(1, 0, fade)
+    if not loops:
+        fade = min(len(sound) // 4, int(RATE * 0.01))  # no click at the end
+        sound[-fade:] *= np.linspace(1, 0, fade)
     os.makedirs(OUT_DIR, exist_ok=True)
     with wave.open(os.path.join(OUT_DIR, name), "wb") as f:
         f.setnchannels(1)
@@ -100,8 +101,73 @@ def slime_hit():
     return sound
 
 
+def door_open():
+    """The latch clicking, then hinges creaking as the pitch wanders up."""
+    t = times(0.75)
+    click = band(noise(t), 1200, 5000) * np.exp(-t * 120) * 1.2
+    wood = tone(130 + 60 * np.exp(-t * 50)) * np.exp(-t * 30) * 0.7
+    pitch = 190 + 170 * t + 22 * np.sin(2 * np.pi * 5 * t)
+    # A stick-slip buzz (many harmonics) is what makes a hinge creak
+    creak = sum(tone(pitch * n) / n for n in range(1, 9))
+    creak = band(creak * (0.6 + 0.4 * band(noise(t), 5, 40) * 6), 350, 2600)
+    creak *= np.clip((t - 0.1) / 0.12, 0, 1) * np.clip((0.72 - t) / 0.25, 0, 1)
+    return click + wood + creak * 0.55
+
+
+def door_close():
+    """A low thud with the latch clicking just after it."""
+    t = times(0.35)
+    thud = tone(85 + 90 * np.exp(-t * 45)) * np.exp(-t * 20)
+    knock = band(noise(t), 150, 1200) * np.exp(-t * 50) * 2.0
+    late = np.maximum(t - 0.07, 0)
+    latch = band(noise(t), 1500, 5000) * np.exp(-late * 150) * (t > 0.07) * 0.7
+    return thud + knock + latch
+
+
+def wind_gust():
+    """Air swelling up and dying away, with a faint whistle at the peak."""
+    t = times(5.0)
+    swell = np.sin(np.pi * np.clip(t / 5.0, 0, 1) ** 0.8) ** 2
+    flutter = 1 + 0.25 * np.sin(2 * np.pi * 0.9 * t) + 0.15 * np.sin(2 * np.pi * 2.3 * t + 1)
+    low = band(noise(t), 120, 420)
+    high = band(noise(t), 500, 1500) * swell  # brighter as it gets stronger
+    whistle = band(noise(t), 640, 700) * swell ** 2
+    return (low / low.std() + 0.55 * high / high.std() + 0.3 * whistle / whistle.std()) * swell * flutter
+
+
+def leaves_rustle():
+    """A handful of short, bright scratches."""
+    t = times(0.45)
+    sound = np.zeros(len(t))
+    for at in np.sort(rng.uniform(0, 0.3, 14)):
+        s = times(rng.uniform(0.04, 0.12))
+        scratch = band(noise(s), 2000, 7500) * np.sin(np.pi * s / s[-1]) ** 2
+        start = int(at * RATE)
+        sound[start:start + len(s)] += scratch * rng.uniform(0.4, 1.0) * (1 - at)
+    return sound
+
+
+def fire_crackle():
+    """Four seconds of fire that loops: a low rumble with random pops."""
+    seconds = 4.0
+    t = times(seconds)
+    sound = band(noise(t), 90, 500)  # made in one FFT, so its ends already meet
+    sound *= 0.12 / sound.std()
+    for at in rng.uniform(0, seconds - 0.05, 46):
+        s = times(0.03)
+        pop = band(noise(s), 900, 6000) * np.exp(-s * rng.uniform(140, 320))
+        start = int(at * RATE)
+        sound[start:start + len(s)] += pop * rng.uniform(0.3, 1.6)
+    return sound
+
+
 if __name__ == "__main__":
     save("bow_draw.wav", bow_draw(), 0.35)
     save("bow_release.wav", bow_release(), 0.7)
     save("arrow_hit.wav", arrow_hit(), 0.6)
     save("slime_hit.wav", slime_hit(), 0.8)
+    save("door_open.wav", door_open(), 0.45)
+    save("door_close.wav", door_close(), 0.45)
+    save("wind_gust.wav", wind_gust(), 0.4)
+    save("leaves_rustle.wav", leaves_rustle(), 0.35)
+    save("fire_crackle.wav", fire_crackle(), 0.4, loops=True)

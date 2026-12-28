@@ -1,0 +1,84 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/props/fire_pit.gd" id="1_fire"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/props/fire_pit.png" id="2_stones"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/props/flames.png" id="3_flames"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/props/glow.png" id="4_glow"]
+[ext_resource type="Script" path="res://scenes/props/flicker.gd" id="5_flicker"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/fire_crackle.wav" id="6_crackle"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flame0"]
+atlas = ExtResource("3_flames")
+region = Rect2(0, 0, 18, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flame1"]
+atlas = ExtResource("3_flames")
+region = Rect2(18, 0, 18, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flame2"]
+atlas = ExtResource("3_flames")
+region = Rect2(36, 0, 18, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flame3"]
+atlas = ExtResource("3_flames")
+region = Rect2(54, 0, 18, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_flames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flame0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flame1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flame2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flame3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_light"]
+blend_mode = 1
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_stones"]
+radius = 8.0
+height = 34.0
+
+[node name="FirePit" type="StaticBody2D"]
+script = ExtResource("1_fire")
+
+[node name="Stones" type="Sprite2D" parent="."]
+texture = ExtResource("2_stones")
+offset = Vector2(0, -11)
+
+[node name="Flames" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_flames")
+autoplay = "default"
+offset = Vector2(0, -20)
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1, 0.6, 0.25, 0.5)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -14)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("4_glow")
+script = ExtResource("5_flicker")
+amount = 0.5
+speed = 7.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_stones")
+
+[node name="Crackle" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_crackle")
+volume_db = -6.0
+max_distance = 180.0
+attenuation = 2.0

@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Placeholders/props/street_lamp.png" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/props/glow.png" id="2_glow"]
+[ext_resource type="Script" path="res://scenes/props/flicker.gd" id="3_flicker"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_light"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(6, 4)
+
+[node name="StreetLamp" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_art")
+offset = Vector2(0, -21)
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1, 0.78, 0.4, 0.4)
+material = SubResource("CanvasItemMaterial_light")
+position = Vector2(0, -33)
+texture = ExtResource("2_glow")
+script = ExtResource("3_flicker")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_foot")

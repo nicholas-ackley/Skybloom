@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/wind.gd" id="1_wind"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/wind_gust.wav" id="2_gust"]
+
+[node name="Wind" type="AudioStreamPlayer"]
+stream = ExtResource("2_gust")
+volume_db = -8.0
+script = ExtResource("1_wind")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
