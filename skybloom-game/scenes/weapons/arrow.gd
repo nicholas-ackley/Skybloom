@@ -1,19 +1,28 @@
 class_name Arrow
 extends HitComponent
 
-## Flies straight until it hits an enemy, hits something solid, or runs out of
-## range. Set direction before adding it to the level.
+## Flies until it hits an enemy, hits something solid, or falls to the ground.
+## Set direction, speed and hit_damage before adding it to the level (see bow.gd).
+##
+## Every arrow takes the same time to fall, so a faster one gets further.
 ##
 ## The node itself moves along the ground (so Y-sorting works); the picture and
-## the hit shape sit at chest height above it.
+## the hit shape start at chest height above it and sink as the arrow falls.
+
+const HIT_SOUND := preload("res://assets/Sounds/arrow_hit.wav")
+## How far the nose has tipped down when it lands (radians)
+const NOSE_DIP := 0.7
 
 @export var speed: float = 260.0
-@export var max_range: float = 220.0
+## Seconds until it has fallen to the ground. Range = speed x fall_time.
+@export var fall_time: float = 0.6
 ## Seconds it stays stuck in a wall or tree
 @export var stuck_time: float = 0.8
+## Seconds it stays stuck in the ground after falling
+@export var ground_time: float = 2.0
 
 var direction := Vector2.RIGHT
-var travelled: float = 0.0
+var air_time: float = 0.0
 var is_stuck := false
 ## Tile layer the arrow is currently above (sky, water, walls), if any
 var tiles_below: TileMapLayer
@@ -23,9 +32,7 @@ var tiles_below: TileMapLayer
 
 
 func _ready() -> void:
-	flight.position = Player.CHEST
-	flight.rotation = direction.angle()
-	tip.position = Player.CHEST + direction * 5.0
+	_update_height()
 	area_entered.connect(_on_area_entered)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
@@ -35,11 +42,40 @@ func _physics_process(delta: float) -> void:
 	if is_stuck:
 		return
 	position += direction * speed * delta
-	travelled += speed * delta
-	if travelled > max_range:
-		_fade_out()
-	elif tiles_below != null and _tile_blocks_arrows():
-		_fade_out(stuck_time)
+	air_time += delta
+	_update_height()
+	if tiles_below != null and _tile_blocks_arrows():
+		_hit_something(stuck_time)
+	elif air_time >= fall_time:
+		_land()
+
+
+## Falls slowly at first, then faster and faster, like a real arrow.
+func _update_height() -> void:
+	var fallen := pow(minf(air_time / fall_time, 1.0), 2.0)
+	flight.position = Player.CHEST * (1.0 - fallen)
+	# Tips toward the ground, which is clockwise when flying right and
+	# counterclockwise when flying left
+	flight.rotation = direction.angle() + NOSE_DIP * fallen * direction.x
+	tip.position = flight.position + Vector2.from_angle(flight.rotation) * 5.0
+
+
+func _land() -> void:
+	if tiles_below != null:
+		_fade_out() # nothing to stick in: it fell into the sky or water
+	else:
+		_hit_something(ground_time)
+
+
+func _hit_something(wait: float) -> void:
+	SoundEffect.play(self, HIT_SOUND)
+	_fade_out(wait)
+
+
+func _draw() -> void:
+	# Shadow on the ground, so you can see the arrow coming down
+	if !is_stuck:
+		draw_line(-direction * 6.0, direction * 6.0, Color(0, 0, 0, 0.25), 1.0)
 
 
 func get_push(_target: Node2D) -> Vector2:
@@ -57,7 +93,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is TileMapLayer:
 		tiles_below = body # solid for walking, but arrows can fly over sky and water
 	elif !is_stuck:
-		_fade_out(stuck_time)
+		_hit_something(stuck_time)
 
 
 func _on_body_exited(body: Node2D) -> void:
@@ -79,6 +115,7 @@ func _tile_blocks_arrows() -> bool:
 
 func _fade_out(wait: float = 0.0) -> void:
 	is_stuck = true
+	queue_redraw() # removes the shadow
 	set_deferred("monitorable", false)
 	var tween := create_tween()
 	tween.tween_interval(wait)

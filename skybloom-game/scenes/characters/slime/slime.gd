@@ -3,7 +3,8 @@ extends CharacterBody2D
 
 ## A simple enemy. Hops around its home spot, hops at the player when they come
 ## close, and hurts them by touching. Its health is max_damage on the
-## DamageComponent: the sword does 2, an arrow does 1.
+## DamageComponent: the sword does 2, an arrow 1 to 3
+## depending on how far the bow was pulled.
 
 @export var hop_speed: float = 75.0
 ## How close the player has to be before it attacks
@@ -12,6 +13,8 @@ extends CharacterBody2D
 @export var wander_radius: float = 40.0
 @export var touch_damage: int = 1
 @export var touch_distance: float = 13.0
+
+const HIT_SOUND := preload("res://assets/Sounds/slime_hit.wav")
 
 enum State { REST, HOP, HURT, DEAD }
 
@@ -113,6 +116,7 @@ func _on_hit_by(hit: HitComponent) -> void:
 	sprite.frame = FRAME_HURT
 	if hit.hit_damage > 0:
 		_flash()
+		SoundEffect.play(self, HIT_SOUND)
 		damage_component.apply_damage(hit.hit_damage)
 
 
