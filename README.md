@@ -1,4 +1,4 @@
-<img width="1024" height="1536" alt="DRAFT_cover_edit" src="https://github.com/user-attachments/assets/d7ed2fe7-5f71-4ab2-a7fe-2d2ea9fa45a5" />
+
 # SkyBloom
 
 
