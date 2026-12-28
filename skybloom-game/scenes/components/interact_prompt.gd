@@ -13,6 +13,8 @@ signal interacted
 @export var action: String = "Look"
 ## Texts to show, one per press of E. Loops back to the start. Can be empty.
 @export_multiline var lines: Array[String] = []
+## Sound to play on every press of E. Can be empty.
+@export var sound: AudioStream
 
 var line_index := 0
 var player_is_close := false
@@ -35,6 +37,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		bubble.text = lines[line_index % lines.size()]
 		line_index += 1
+	if sound != null:
+		SoundEffect.play(self, sound)
 	interacted.emit()
 
 

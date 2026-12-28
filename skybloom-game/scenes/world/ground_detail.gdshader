@@ -4,7 +4,7 @@ shader_type canvas_item;
 // from the pixel's place on the map, so it's random but never changes.
 
 uniform sampler2D kinds : filter_nearest, repeat_disable; // see ground_detail.gd
-uniform ivec2 first_cell;
+uniform ivec2 first_pixel;
 
 uniform vec4 grass_dark : source_color = vec4(0.23, 0.42, 0.24, 1.0);
 uniform vec4 grass_light : source_color = vec4(0.72, 0.84, 0.42, 1.0);
@@ -41,7 +41,7 @@ float blobs(vec2 pixel, float size) {
 }
 
 float kind_at(vec2 pixel) {
-	ivec2 spot = ivec2(floor(pixel / 16.0)) - first_cell;
+	ivec2 spot = ivec2(floor(pixel)) - first_pixel;
 	ivec2 size = textureSize(kinds, 0);
 	if (spot.x < 0 || spot.y < 0 || spot.x >= size.x || spot.y >= size.y) {
 		return 0.0;

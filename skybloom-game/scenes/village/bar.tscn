@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/world/placeholder_block.gd" id="6_block"]
 [ext_resource type="PackedScene" path="res://scenes/components/interact_prompt.tscn" id="prompt"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/door_open.wav" id="door_sound"]
 
 [node name="Bar" type="StaticBody2D"]
 script = ExtResource("6_block")
@@ -22,3 +23,4 @@ solid = false
 position = Vector2(0, 6)
 action = "Knock"
 lines = Array[String](["You hear laughing and clinking mugs.", "Closed until sundown."])
+sound = ExtResource("door_sound")

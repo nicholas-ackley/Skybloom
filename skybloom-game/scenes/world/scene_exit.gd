@@ -8,6 +8,8 @@ extends Area2D
 @export_file("*.tscn") var target_scene: String
 ## The Marker2D (under "SpawnPoints" in the target level) to put the player on
 @export var target_spawn: String = "Start"
+## Sound to play when leaving, like a door. Can be empty.
+@export var sound: AudioStream
 
 
 func _ready() -> void:
@@ -17,5 +19,7 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player and target_scene != "":
+	if body is Player and target_scene != "" and !SceneManager.is_changing:
+		if sound != null:
+			SoundEffect.play_everywhere(sound)
 		SceneManager.change_scene(target_scene, target_spawn)

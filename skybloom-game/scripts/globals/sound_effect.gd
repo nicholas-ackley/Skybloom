@@ -17,3 +17,14 @@ static func play(source: Node2D, sound: AudioStream, pitch: float = 1.0) -> void
 	player.finished.connect(player.queue_free)
 	source.get_tree().current_scene.add_child(player)
 	player.play()
+
+
+## Plays a sound that doesn't come from a spot in the level, and keeps going
+## while the game is paused or the level changes (like a door you walk through).
+static func play_everywhere(sound: AudioStream) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = sound
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
+	player.finished.connect(player.queue_free)
+	SceneManager.add_child(player)
+	player.play()
