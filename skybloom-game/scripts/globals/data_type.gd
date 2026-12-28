@@ -6,6 +6,7 @@ enum Tools{
 	TillGround,
 	WaterCrops,
 	PlantCorn,
-	PlantTomato
-	
+	PlantTomato,
+	Sword,
+	Bow,
 }

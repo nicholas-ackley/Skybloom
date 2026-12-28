@@ -40,6 +40,9 @@ TILES = {
     "void":      (13, (16, 20, 24), True),
 }
 
+# Solid tiles that also stop arrows. Arrows fly over the others (water, open sky).
+ARROW_BLOCKERS = ("wall", "cliff", "void")
+
 
 def build_tiles_png():
     img = Image.new("RGBA", (T * len(TILES), T))
@@ -70,10 +73,14 @@ def build_tileset():
         if solid:
             lines.append(f"{col}:0/0/physics_layer_0/polygon_0/points = "
                          "PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)")
+        if name in ARROW_BLOCKERS:
+            lines.append(f"{col}:0/0/custom_data_0 = true")
     lines += [
         "",
         "[resource]",
         "physics_layer_0/collision_layer = 1",
+        'custom_data_layer_0/name = "blocks_arrows"',
+        "custom_data_layer_0/type = 1",
         'sources/0 = SubResource("TileSetAtlasSource_placeholder")',
         "",
     ]
@@ -137,12 +144,11 @@ def common(s, name, grid, background=None):
     s.ext_res("Script", "res://scenes/world/level.gd", "1_level")
     s.ext_res("TileSet", "res://tilesets/placeholder_tileset.tres", "2_tiles")
     s.ext_res("PackedScene", "res://scenes/characters/player/player.tscn", "3_player", "uid://cki8tavtw740x")
-    s.ext_res("PackedScene", "res://scenes/characters/dog/dog.tscn", "4_dog")
     s.ext_res("PackedScene", "res://scenes/characters/npc/npc.tscn", "5_npc")
     s.ext_res("Script", "res://scenes/world/placeholder_block.gd", "6_block")
     s.ext_res("Script", "res://scenes/world/scene_exit.gd", "7_exit")
-    s.node(f'[node name="{name}" type="Node2D" node_paths=PackedStringArray("player", "dog")]',
-           script='ExtResource("1_level")', player='NodePath("Objects/Player")', dog='NodePath("Objects/Dog")')
+    s.node(f'[node name="{name}" type="Node2D" node_paths=PackedStringArray("player")]',
+           script='ExtResource("1_level")', player='NodePath("Objects/Player")')
     if background:
         s.node('[node name="Background" type="ColorRect" parent="."]',
                offset_left="-400.0", offset_top="-300.0", offset_right="800.0", offset_bottom="600.0",
@@ -166,12 +172,18 @@ def block(s, parent, name, x, y, w, h, color, label="", solid=True, top=0, top_c
     s.node(f'[node name="{name}" type="StaticBody2D" parent="{parent}"]', **props)
 
 
-def player_and_dog(s, x, y, camera=None):
+def player(s, x, y, camera=None):
     s.node('[node name="Player" parent="Objects" instance=ExtResource("3_player")]', position=f"Vector2({x}, {y})")
     if camera:
         s.node('[node name="Camera2D" type="Camera2D" parent="Objects/Player"]', zoom="Vector2(2, 2)",
                limit_left="0", limit_top="0", limit_right=str(camera[0]), limit_bottom=str(camera[1]))
-    s.node('[node name="Dog" parent="Objects" instance=ExtResource("4_dog")]', position=f"Vector2({x - 14}, {y + 4})")
+
+
+def slimes(s, spots):
+    s.ext_res("PackedScene", "res://scenes/characters/slime/slime.tscn", "10_slime")
+    for i, (x, y) in enumerate(spots):
+        s.node(f'[node name="Slime{i + 1}" parent="Objects" instance=ExtResource("10_slime")]',
+               position=f"Vector2({x}, {y})")
 
 
 def npc(s, name, x, y, shirt, hair, lines, wander=24):
@@ -210,7 +222,7 @@ def build_interior():
     common(s, "SpawnHouseInterior", grid, background=(16, 20, 24))
     block(s, "FloorDecor", "Rug", 120, 124, 56, 36, (150, 60, 60), solid=False)
     block(s, "FloorDecor", "Doormat", 112, 158, 30, 10, (120, 90, 50), solid=False)
-    player_and_dog(s, 40, 100)
+    player(s, 40, 100)
     block(s, "Objects", "Bed", 40, 82, 20, 44, (200, 70, 70), "Bed", top=6, top_color=(240, 240, 230))
     block(s, "Objects", "Bookshelf", 88, 44, 32, 22, (110, 70, 40), "Books")
     block(s, "Objects", "Hearth", 184, 46, 24, 22, (230, 130, 40), "Fire", top=6, top_color=(70, 60, 70))
@@ -218,7 +230,7 @@ def build_interior():
     block(s, "Objects", "Chest", 192, 132, 16, 12, (190, 140, 50))
     npc(s, "Grandma Elm", 72, 120, (120, 90, 160), (220, 220, 225),
         ["Morning, sleepyhead!", "The wind's calm today. Good day to visit the neighbours.",
-         "Take the pup with you. And mind the island edge!"], wander=16)
+         "Take your sword with you. There are slimes about!"], wander=16)
     s.node('[node name="Camera2D" type="Camera2D" parent="."]', position="Vector2(112, 84)", zoom="Vector2(2, 2)")
     s.node('[node name="Exits" type="Node2D" parent="."]')
     exit_area(s, "ToVillage", 112, 166, 32, 8, VILLAGE, "FromHouse")
@@ -260,7 +272,7 @@ def build_village():
     s.ext_res("PackedScene", "res://scenes/houses/door.tscn", "8_door", "uid://b4ubcy44ovgei")
     s.ext_res("PackedScene", "res://scenes/object/tree/small_tree.tscn", "9_tree", "uid://mi126qi5e08f")
     common(s, "SpawnVillage", grid)
-    player_and_dog(s, 192, 168, camera=(W * T, H * T))
+    player(s, 192, 168, camera=(W * T, H * T))
 
     # Houses: the player's has the real door scene on it, the others a placeholder door
     block(s, "Objects", "PlayerHouse", 192, 144, 80, 48, (225, 205, 160), top=24, top_color=(170, 70, 60))
@@ -296,7 +308,8 @@ def build_village():
     npc(s, "Bram", 520, 336, (110, 130, 70), (150, 150, 150),
         ["Fish don't bite up here. Too much wind.", "Your farm plot's ready for planting, you know."], wander=20)
     npc(s, "Pip", 600, 216, (230, 160, 50), (200, 120, 40),
-        ["Can I pet your dog?!", "Race you to the bridge!"], wander=40)
+        ["I saw slimes down in the south meadow!", "Race you to the bridge!"], wander=40)
+    slimes(s, ((584, 424), (680, 416)))
 
     s.node('[node name="Exits" type="Node2D" parent="."]')
     exit_area(s, "ToHouse", 192, 146, 14, 8, INTERIOR, "FromOutside")
@@ -314,12 +327,13 @@ def build_future_area():
 
     s = Scene()
     common(s, "FutureAreaPlaceholder", grid, background=(16, 20, 24))
-    player_and_dog(s, 48, 168, camera=(W * T, H * T))
+    player(s, 48, 168, camera=(W * T, H * T))
     block(s, "Objects", "ComingSoonSign", 200, 136, 150, 14, (120, 80, 45), "The Lowlands: coming soon!")
     for i, (x, y) in enumerate(((96, 136), (176, 200), (288, 136), (336, 200))):
         block(s, "Objects", f"Lamp{i + 1}", x, y, 4, 14, (40, 45, 55), top=5, top_color=(110, 230, 220))
     for i, (x, y) in enumerate(((120, 80), (260, 260), (400, 120), (60, 280))):
         block(s, "Objects", f"Rock{i + 1}", x, y, 18, 12, (70, 78, 88))
+    slimes(s, ((200, 250), (290, 70), (380, 170), (400, 270)))
     s.node('[node name="Exits" type="Node2D" parent="."]')
     exit_area(s, "ToVillage", 8, 160, 16, 32, VILLAGE, "FromFutureArea")
     spawns(s, {"Start": (48, 168), "FromVillage": (48, 168)})

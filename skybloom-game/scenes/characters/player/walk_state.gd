@@ -29,6 +29,11 @@ func _on_physics_process(_delta : float) -> void:
 
 
 func _on_next_transitions() -> void:
+	# You can attack without stopping first
+	var attack := player.wanted_attack_state()
+	if attack != "":
+		transition.emit(attack)
+		return
 	if !GameInputEvents.is_movement_input():
 		transition.emit("Idle")
 	

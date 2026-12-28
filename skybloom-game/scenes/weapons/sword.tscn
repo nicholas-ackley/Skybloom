@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/weapons/sword.gd" id="1_sword"]
+[ext_resource type="Texture2D" path="res://assets/Combat/sword_held.png" id="2_blade"]
+[ext_resource type="Texture2D" path="res://assets/Combat/slash.png" id="3_slash"]
+[ext_resource type="PackedScene" uid="uid://c5k6cr7pka8h4" path="res://scenes/components/hit_component.tscn" id="4_hit"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
+radius = 17.0
+
+[node name="Sword" type="Node2D"]
+position = Vector2(0, -7)
+script = ExtResource("1_sword")
+
+[node name="Slash" type="Sprite2D" parent="."]
+texture = ExtResource("3_slash")
+hframes = 6
+
+[node name="Blade" type="Sprite2D" parent="."]
+texture = ExtResource("2_blade")
+centered = false
+offset = Vector2(2, -4)
+
+[node name="HitComponent" parent="." instance=ExtResource("4_hit")]
+current_tool = 6
+hit_damage = 2
+knockback = 150.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitComponent"]
+position = Vector2(16, 0)
+shape = SubResource("CircleShape2D_reach")
+disabled = true

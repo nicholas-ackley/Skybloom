@@ -2,11 +2,9 @@ extends Node2D
 
 ## Put this script on the root node of every level.
 ## When the level starts, it moves the player to the spawn point that
-## SceneManager asked for (a Marker2D under "SpawnPoints"), and puts the
-## dog right next to them.
+## SceneManager asked for (a Marker2D under "SpawnPoints").
 
 @export var player: Player
-@export var dog: Node2D
 
 
 func _ready() -> void:
@@ -22,5 +20,3 @@ func _ready() -> void:
 		return
 
 	player.global_position = marker.global_position
-	if dog:
-		dog.global_position = player.global_position + Vector2(-14, 4)

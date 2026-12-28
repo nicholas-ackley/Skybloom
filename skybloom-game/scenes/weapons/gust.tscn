@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/weapons/gust.gd" id="1_gust"]
+[ext_resource type="Texture2D" path="res://assets/Combat/gust.png" id="2_gust"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gust"]
+size = Vector2(18, 36)
+
+[node name="Gust" type="Area2D"]
+z_index = 1
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_gust")
+current_tool = 6
+hit_damage = 0
+knockback = 210.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_gust")
+hframes = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_gust")

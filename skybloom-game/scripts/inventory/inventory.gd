@@ -17,6 +17,8 @@ const STARTING_ITEMS: Array[ItemData] = [
 	preload("res://resources/items/axe.tres"),
 	preload("res://resources/items/hoe.tres"),
 	preload("res://resources/items/watering_can.tres"),
+	preload("res://resources/items/sword.tres"),
+	preload("res://resources/items/bow.tres"),
 ]
 
 # Each slot is either null (empty) or {"item": ItemData, "count": int}

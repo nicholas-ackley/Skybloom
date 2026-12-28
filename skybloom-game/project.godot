@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Inventory="*res://scripts/inventory/inventory.gd"
 InventoryUI="*res://scenes/ui/inventory_ui.tscn"
 SceneManager="*res://scripts/globals/scene_manager.gd"
+PlayerHealth="*res://scripts/globals/player_health.gd"
 
 [display]
 
@@ -91,6 +92,7 @@ interact={
 2d_physics/layer_4="Tool"
 2d_physics/layer_5="Object"
 2d_physics/layer_6="Collectable"
+2d_physics/layer_7="Enemy"
 
 [rendering]
 

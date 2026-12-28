@@ -3,18 +3,17 @@
 [ext_resource type="Script" path="res://scenes/world/level.gd" id="1_level"]
 [ext_resource type="TileSet" path="res://tilesets/placeholder_tileset.tres" id="2_tiles"]
 [ext_resource type="PackedScene" uid="uid://cki8tavtw740x" path="res://scenes/characters/player/player.tscn" id="3_player"]
-[ext_resource type="PackedScene" path="res://scenes/characters/dog/dog.tscn" id="4_dog"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/npc.tscn" id="5_npc"]
 [ext_resource type="Script" path="res://scenes/world/placeholder_block.gd" id="6_block"]
 [ext_resource type="Script" path="res://scenes/world/scene_exit.gd" id="7_exit"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slime/slime.tscn" id="10_slime"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0"]
 size = Vector2(16, 32)
 
-[node name="FutureAreaPlaceholder" type="Node2D" node_paths=PackedStringArray("player", "dog")]
+[node name="FutureAreaPlaceholder" type="Node2D" node_paths=PackedStringArray("player")]
 script = ExtResource("1_level")
 player = NodePath("Objects/Player")
-dog = NodePath("Objects/Dog")
 
 [node name="Background" type="ColorRect" parent="."]
 offset_left = -400.0
@@ -42,9 +41,6 @@ limit_left = 0
 limit_top = 0
 limit_right = 480
 limit_bottom = 320
-
-[node name="Dog" parent="Objects" instance=ExtResource("4_dog")]
-position = Vector2(34, 172)
 
 [node name="ComingSoonSign" type="StaticBody2D" parent="Objects"]
 position = Vector2(200, 136)
@@ -108,6 +104,18 @@ position = Vector2(60, 280)
 script = ExtResource("6_block")
 size = Vector2(18, 12)
 color = Color(0.275, 0.306, 0.345, 1)
+
+[node name="Slime1" parent="Objects" instance=ExtResource("10_slime")]
+position = Vector2(200, 250)
+
+[node name="Slime2" parent="Objects" instance=ExtResource("10_slime")]
+position = Vector2(290, 70)
+
+[node name="Slime3" parent="Objects" instance=ExtResource("10_slime")]
+position = Vector2(380, 170)
+
+[node name="Slime4" parent="Objects" instance=ExtResource("10_slime")]
+position = Vector2(400, 270)
 
 [node name="Exits" type="Node2D" parent="."]
 

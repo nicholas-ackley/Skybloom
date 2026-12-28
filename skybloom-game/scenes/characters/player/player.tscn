@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://cki8tavtw740x"]
+[gd_scene load_steps=57 format=3 uid="uid://cki8tavtw740x"]
 
 [ext_resource type="Script" uid="uid://faouytfqm5bv" path="res://scenes/characters/player/player.gd" id="1_6avc5"]
 [ext_resource type="Texture2D" path="res://assets/Characters/Rhen/rhen_spritesheet.png" id="1_rhen"]
@@ -9,6 +9,10 @@
 [ext_resource type="Script" uid="uid://btjwcndf0tuw2" path="res://scenes/characters/player/tilling_state.gd" id="8_xuses"]
 [ext_resource type="Script" uid="uid://cfolbrte5qk0p" path="res://scenes/characters/player/water_state.gd" id="9_42irl"]
 [ext_resource type="PackedScene" uid="uid://c5k6cr7pka8h4" path="res://scenes/components/hit_component.tscn" id="10_3xnwo"]
+[ext_resource type="Script" path="res://scenes/characters/player/sword_state.gd" id="11_swordstate"]
+[ext_resource type="Script" path="res://scenes/characters/player/bow_state.gd" id="12_bowstate"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/sword.tscn" id="13_sword"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bow.tscn" id="14_bow"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hss88"]
 atlas = ExtResource("1_rhen")
@@ -444,9 +448,25 @@ script = ExtResource("9_42irl")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 
+[node name="SwordSwing" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite_2d", "sword")]
+script = ExtResource("11_swordstate")
+player = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+sword = NodePath("../../Sword")
+
+[node name="BowShot" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite_2d", "bow")]
+script = ExtResource("12_bowstate")
+player = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+bow = NodePath("../../Bow")
+
 [node name="HitComponent" parent="." instance=ExtResource("10_3xnwo")]
 
 [node name="HitComponentCollisionShape2D" type="CollisionShape2D" parent="HitComponent"]
 position = Vector2(9, 0)
 shape = SubResource("CircleShape2D_djydg")
 debug_color = Color(0.96239287, 1.92523e-07, 0.5076355, 0.41960785)
+
+[node name="Sword" parent="." instance=ExtResource("13_sword")]
+
+[node name="Bow" parent="." instance=ExtResource("14_bow")]

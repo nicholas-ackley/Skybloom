@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/characters/slime/slime.gd" id="1_slime"]
+[ext_resource type="Texture2D" path="res://assets/Combat/slime.png" id="2_slime"]
+[ext_resource type="PackedScene" uid="uid://bnmp4jxmiyhrx" path="res://scenes/components/hurt_component.tscn" id="3_hurt"]
+[ext_resource type="PackedScene" uid="uid://wr1w354qqqdd" path="res://scenes/components/damage_component.tscn" id="4_damage"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 9.0
+
+[node name="Slime" type="CharacterBody2D"]
+collision_layer = 64
+collision_mask = 65
+script = ExtResource("1_slime")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_slime")
+offset = Vector2(0, -9)
+hframes = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_body")
+
+[node name="HurtComponent" parent="." instance=ExtResource("3_hurt")]
+hurt_by_weapons = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_hurt")
+
+[node name="DamageComponent" parent="." instance=ExtResource("4_damage")]
+max_damage = 3

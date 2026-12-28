@@ -2,10 +2,20 @@ class_name Player
 extends CharacterBody2D
 
 @export var current_tool: DataTypes.Tools = DataTypes.Tools.None
+## Seconds you can't be hurt again after a hit (the player blinks)
+@export var safe_time_after_hit: float = 0.9
+
+## Chest height. Weapons and arrows line up with this, not with the feet.
+const CHEST := Vector2(0, -8)
 
 var player_direction: Vector2
+var knockback: Vector2
+var safe_time_left: float = 0.0
 
-func _physics_process(_delta: float) -> void:
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
+
+func _physics_process(delta: float) -> void:
 	# The tool comes from whatever is selected in the hotbar
 	current_tool = Inventory.get_selected_tool()
 
@@ -13,3 +23,57 @@ func _physics_process(_delta: float) -> void:
 
 	if input_dir != Vector2.ZERO:
 		player_direction = input_dir
+
+	if knockback != Vector2.ZERO:
+		velocity = knockback
+		move_and_slide()
+		knockback = knockback.move_toward(Vector2.ZERO, 700.0 * delta)
+
+	if safe_time_left > 0.0:
+		safe_time_left -= delta
+		var blink_on := safe_time_left > 0.0 and fmod(safe_time_left, 0.16) > 0.08
+		animated_sprite_2d.modulate.a = 0.35 if blink_on else 1.0
+
+
+## Enemies call this when they touch the player.
+func take_damage(amount: int, from_position: Vector2) -> void:
+	if safe_time_left > 0.0:
+		return
+	safe_time_left = safe_time_after_hit
+	knockback = from_position.direction_to(global_position) * 150.0
+	PlayerHealth.take_damage(amount)
+
+
+## The state to switch to if the player just clicked with a weapon, or "".
+func wanted_attack_state() -> String:
+	if current_tool == DataTypes.Tools.Sword and GameInputEvents.use_tool():
+		return "SwordSwing"
+	if current_tool == DataTypes.Tools.Bow and GameInputEvents.use_tool():
+		return "BowShot"
+	return ""
+
+
+## Turns the player toward the mouse and returns the exact direction to it.
+func aim_at_mouse() -> Vector2:
+	var to_mouse := get_global_mouse_position() - (global_position + CHEST)
+	if to_mouse.length() < 2.0:
+		to_mouse = player_direction if player_direction != Vector2.ZERO else Vector2.DOWN
+
+	# The character art only has four directions, so pick the closest one
+	if absf(to_mouse.x) >= absf(to_mouse.y):
+		player_direction = Vector2.RIGHT if to_mouse.x > 0.0 else Vector2.LEFT
+	else:
+		player_direction = Vector2.DOWN if to_mouse.y > 0.0 else Vector2.UP
+	return to_mouse.normalized()
+
+
+## Holds the first picture of an animation, e.g. hold_pose("walk", Vector2.LEFT).
+func hold_pose(animation: String, direction: Vector2) -> void:
+	var side := "front"
+	match direction:
+		Vector2.UP: side = "back"
+		Vector2.LEFT: side = "left"
+		Vector2.RIGHT: side = "right"
+	animated_sprite_2d.play(animation + "_" + side)
+	animated_sprite_2d.pause()
+	animated_sprite_2d.frame = 0
