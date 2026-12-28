@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/create_world.gd" id="script"]
+[ext_resource type="Theme" path="res://scenes/menus/menu_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/menus/menu_background.tscn" id="background"]
+[ext_resource type="Texture2D" path="res://scenes/menus/portrait.tres" id="portrait"]
+
+[node name="CreateWorld" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+back_scene = "res://scenes/menus/single_player.tscn"
+
+[node name="MenuBackground" parent="." instance=ExtResource("background")]
+layout_mode = 1
+island_shift = 110.0
+dim = 0.45
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190
+offset_top = -150
+offset_right = 190
+offset_bottom = 150
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Panel/Rows"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 37
+text = "Create World"
+
+[node name="Columns" type="HBoxContainer" parent="Panel/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Character" type="VBoxContainer" parent="Panel/Rows/Columns"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Preview" type="TextureRect" parent="Panel/Rows/Columns/Character"]
+custom_minimum_size = Vector2(96, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Turn" type="HBoxContainer" parent="Panel/Rows/Columns/Character"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Left" type="Button" parent="Panel/Rows/Columns/Character/Turn"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = "<"
+
+[node name="Text" type="Label" parent="Panel/Rows/Columns/Character/Turn"]
+layout_mode = 2
+text = "Turn"
+
+[node name="Right" type="Button" parent="Panel/Rows/Columns/Character/Turn"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = ">"
+
+[node name="Choices" type="GridContainer" parent="Panel/Rows/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="CharacterNameLabel" type="Label" parent="Panel/Rows/Columns/Choices"]
+layout_mode = 2
+text = "Name"
+
+[node name="CharacterName" type="LineEdit" parent="Panel/Rows/Columns/Choices"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Your name"
+max_length = 12
+
+[node name="SkinLabel" type="Label" parent="Panel/Rows/Columns/Choices"]
+layout_mode = 2
+text = "Skin"
+
+[node name="Skin" type="HBoxContainer" parent="Panel/Rows/Columns/Choices"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Left" type="Button" parent="Panel/Rows/Columns/Choices/Skin"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = "<"
+
+[node name="Value" type="Label" parent="Panel/Rows/Columns/Choices/Skin"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = ""
+
+[node name="Right" type="Button" parent="Panel/Rows/Columns/Choices/Skin"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = ">"
+
+[node name="HairLabel" type="Label" parent="Panel/Rows/Columns/Choices"]
+layout_mode = 2
+text = "Hair"
+
+[node name="Hair" type="HBoxContainer" parent="Panel/Rows/Columns/Choices"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Left" type="Button" parent="Panel/Rows/Columns/Choices/Hair"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = "<"
+
+[node name="Value" type="Label" parent="Panel/Rows/Columns/Choices/Hair"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = ""
+
+[node name="Right" type="Button" parent="Panel/Rows/Columns/Choices/Hair"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = ">"
+
+[node name="OutfitLabel" type="Label" parent="Panel/Rows/Columns/Choices"]
+layout_mode = 2
+text = "Outfit"
+
+[node name="Outfit" type="HBoxContainer" parent="Panel/Rows/Columns/Choices"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Left" type="Button" parent="Panel/Rows/Columns/Choices/Outfit"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = "<"
+
+[node name="Value" type="Label" parent="Panel/Rows/Columns/Choices/Outfit"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = ""
+
+[node name="Right" type="Button" parent="Panel/Rows/Columns/Choices/Outfit"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = ">"
+
+[node name="WorldNameLabel" type="Label" parent="Panel/Rows/Columns/Choices"]
+layout_mode = 2
+text = "World"
+
+[node name="WorldName" type="LineEdit" parent="Panel/Rows/Columns/Choices"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "World name"
+max_length = 18
+
+[node name="Message" type="Label" parent="Panel/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.16, 0.14, 1)
+horizontal_alignment = 1
+text = ""
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Create" type="Button" parent="Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Create"
+
+[node name="Back" type="Button" parent="Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"

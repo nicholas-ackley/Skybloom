@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/weapons/bow.gd" id="1_bow"]
+[ext_resource type="Texture2D" path="res://assets/Combat/bow_held.png" id="2_bow"]
+
+[node name="Bow" type="Node2D"]
+position = Vector2(0, -7)
+script = ExtResource("1_bow")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4, 0)
+texture = ExtResource("2_bow")
+hframes = 2

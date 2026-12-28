@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/weapons/arrow.gd" id="1_arrow"]
+[ext_resource type="Texture2D" path="res://assets/Combat/arrow.png" id="2_arrow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tip"]
+radius = 3.0
+
+[node name="Arrow" type="Area2D"]
+collision_layer = 8
+collision_mask = 17
+script = ExtResource("1_arrow")
+current_tool = 7
+knockback = 90.0
+
+[node name="Flight" type="Node2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Flight"]
+texture = ExtResource("2_arrow")
+
+[node name="Tip" type="CollisionShape2D" parent="."]
+position = Vector2(5, -8)
+shape = SubResource("CircleShape2D_tip")

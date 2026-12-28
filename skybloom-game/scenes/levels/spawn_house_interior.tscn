@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://scenes/world/level.gd" id="1_level"]
 [ext_resource type="TileSet" path="res://tilesets/placeholder_tileset.tres" id="2_tiles"]
 [ext_resource type="PackedScene" uid="uid://cki8tavtw740x" path="res://scenes/characters/player/player.tscn" id="3_player"]
-[ext_resource type="PackedScene" path="res://scenes/characters/dog/dog.tscn" id="4_dog"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/npc.tscn" id="5_npc"]
 [ext_resource type="Script" path="res://scenes/world/placeholder_block.gd" id="6_block"]
 [ext_resource type="Script" path="res://scenes/world/scene_exit.gd" id="7_exit"]
@@ -11,10 +10,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0"]
 size = Vector2(32, 8)
 
-[node name="SpawnHouseInterior" type="Node2D" node_paths=PackedStringArray("player", "dog")]
+[node name="SpawnHouseInterior" type="Node2D" node_paths=PackedStringArray("player")]
 script = ExtResource("1_level")
 player = NodePath("Objects/Player")
-dog = NodePath("Objects/Dog")
 
 [node name="Background" type="ColorRect" parent="."]
 offset_left = -400.0
@@ -49,9 +47,6 @@ solid = false
 
 [node name="Player" parent="Objects" instance=ExtResource("3_player")]
 position = Vector2(40, 100)
-
-[node name="Dog" parent="Objects" instance=ExtResource("4_dog")]
-position = Vector2(26, 104)
 
 [node name="Bed" type="StaticBody2D" parent="Objects"]
 position = Vector2(40, 82)
@@ -94,7 +89,7 @@ color = Color(0.745, 0.549, 0.196, 1)
 [node name="Grandma Elm" parent="Objects" instance=ExtResource("5_npc")]
 position = Vector2(72, 120)
 npc_name = "Grandma Elm"
-lines = Array[String](["Morning, sleepyhead!", "The wind's calm today. Good day to visit the neighbours.", "Take the pup with you. And mind the island edge!"])
+lines = Array[String](["Morning, sleepyhead!", "The wind's calm today. Good day to visit the neighbours.", "Take your sword with you. There are slimes about!"])
 shirt_color = Color(0.471, 0.353, 0.627, 1)
 hair_color = Color(0.863, 0.863, 0.882, 1)
 wander_radius = 16.0

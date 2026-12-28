@@ -12,3 +12,7 @@ extends Resource
 @export var max_stack: int = 99
 ## If this item is a tool, holding it in the hotbar lets the player use that tool.
 @export var tool: DataTypes.Tools = DataTypes.Tools.None
+## Where this item can be worn. None = it can't.
+@export var equip_slot: DataTypes.EquipSlots = DataTypes.EquipSlots.None
+## Armor points it gives while worn. Each point soaks up one damage before your hearts do.
+@export var armor: int = 0
