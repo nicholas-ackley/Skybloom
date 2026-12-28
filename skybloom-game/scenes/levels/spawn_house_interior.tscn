@@ -96,7 +96,7 @@ wander_radius = 16.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(112, 84)
-zoom = Vector2(2, 2)
+zoom = Vector2(1.7, 1.7)
 
 [node name="Exits" type="Node2D" parent="."]
 

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/village/hot_air_balloon.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/components/interact_prompt.tscn" id="prompt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0"]
+size = Vector2(20, 10)
+
+[node name="HotAirBalloon" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_0")
+
+[node name="InteractPrompt" parent="." instance=ExtResource("prompt")]
+position = Vector2(0, 6)
+action = "Light the burner"
+lines = Array[String]([])
+
+[node name="Balloon" type="Node2D" parent="."]
