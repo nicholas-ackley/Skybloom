@@ -7,7 +7,7 @@
 script = ExtResource("1_item")
 id = "bow"
 display_name = "Bow"
-description = "Shoots arrows where you point."
+description = "Hold to pull it back, let go to shoot. Pull further to shoot further and harder."
 icon = ExtResource("2_icon")
 max_stack = 1
 tool = 7

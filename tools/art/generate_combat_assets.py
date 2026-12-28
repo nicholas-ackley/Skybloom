@@ -130,36 +130,40 @@ def bow_icon():
     return img
 
 
-def bow_held(pull):
-    """Bow pointing right, string pulled back by `pull` pixels, with an arrow when drawn."""
-    w, h = 22, 23
+def bow_held(pull, nocked=True):
+    """Bow pointing right, string pulled back by `pull` pixels, with an arrow on it if nocked."""
+    w, h = 28, 23
     img = Image.new("RGBA", (w, h))
     mid = h // 2
     limb = {}
     for y in range(1, h - 1):
         t = abs(y - mid) / (mid - 1)
-        limb[y] = round(17 - 6 * t * t - (2 * t if pull else 0))
+        limb[y] = round(17 - 6 * t * t - 3 * t * pull / 9)  # bends more the further it's pulled
     for y, x in limb.items():  # wooden limb with an outline
         for dx, c in ((-1, "k"), (0, "b"), (1, "B"), (2, "k")):
             img.putpixel((x + dx, y), PALETTE[c])
     for y in (0, h - 1):
         for dx in range(3):
             img.putpixel((limb[1] - 1 + dx, y), PALETTE["k"])
+    back = 10 - pull
     for y in range(1, h - 1):  # string: straight, or a V when pulled
         t = abs(y - mid) / (mid - 1)
-        img.putpixel((round(limb[1] - 1 - pull * (1 - t)), y), PALETTE["t"])
-    for dy in (-1, 0, 1):  # gold grip and the hand holding it
+        img.putpixel((round(back + (limb[1] - 1 - back) * t), y), PALETTE["t"])
+    for dy in (-1, 0, 1):  # the hand holding it
         img.putpixel((17, mid + dy), PALETTE["f"])
         img.putpixel((18, mid + dy), PALETTE["f"])
-    if pull:
-        back = limb[1] - 1 - pull
-        for x in range(back, w - 1):
+    if nocked:  # the whole arrow slides back with the string
+        tip = back + 16
+        for x in range(back, tip):
             img.putpixel((x, mid), PALETTE["b"])
         for dy in (-1, 1):
+            img.putpixel((back, mid + dy), PALETTE["r"])
             img.putpixel((back + 1, mid + dy), PALETTE["r"])
-            img.putpixel((w - 3, mid + dy), PALETTE["s"])
-        img.putpixel((w - 2, mid), PALETTE["w"])
-        img.putpixel((w - 1, mid), PALETTE["w"])
+            img.putpixel((tip - 1, mid + dy), PALETTE["s"])
+        img.putpixel((tip, mid), PALETTE["w"])
+        img.putpixel((tip + 1, mid), PALETTE["w"])
+        for dy in (-1, 0, 1):  # fingers on the string
+            img.putpixel((back - 1, mid + dy), PALETTE["f"])
     return img
 
 
@@ -286,7 +290,10 @@ def main():
     save(from_rows(ARROW), "arrow.png")
     empty = [row.translate(str.maketrans("rRp", "eee")) for row in HEART]
     save(sheet([from_rows(HEART), from_rows(empty)]), "hearts.png")
-    save(sheet([bow_held(0), bow_held(7)]), "bow_held.png")
+    save(sheet([
+        bow_held(0, nocked=False),                                  # 0 just shot
+        bow_held(1), bow_held(3), bow_held(5), bow_held(7), bow_held(9),  # 1-5 pulled further and further
+    ]), "bow_held.png")
     save(sheet([
         slash_frame(-115, -40, 9, 255),
         slash_frame(-105, 35, 13, 255),

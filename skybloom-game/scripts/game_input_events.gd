@@ -39,3 +39,8 @@ static func use_tool() -> bool:
 		return false
 	var use_tool_value: bool = Input.is_action_just_pressed("hit")
 	return use_tool_value
+
+
+## Still holding the button that use_tool() reacts to
+static func hold_tool() -> bool:
+	return Input.is_action_pressed("hit")
