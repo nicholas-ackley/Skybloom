@@ -7,6 +7,9 @@ Writes, relative to skybloom-game/:
   scenes/levels/spawn_village.tscn            outside: houses, farm, path east
   scenes/levels/future_area_placeholder.tscn  where the path leads (work in progress)
 
+The market in the middle of the village is made of the scenes in scenes/market/,
+which tools/levels/build_market_scenes.py writes.
+
 After this ran once, the scenes are meant to be edited in the Godot editor.
 Running it again OVERWRITES those edits.
 
@@ -18,6 +21,8 @@ import struct
 import sys
 
 from PIL import Image, ImageDraw
+
+from build_market_scenes import market_paving
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "skybloom-game")
 T = 16
@@ -89,10 +94,12 @@ def build_tileset():
 
 
 def encode_cells(grid):
-    """grid: dict (x, y) -> tile name. Returns Godot's TileMapLayer tile_map_data."""
+    """grid: dict (x, y) -> tile name, or (column, row) in the tile picture.
+    Returns Godot's TileMapLayer tile_map_data."""
     data = struct.pack("<H", 0)
-    for (x, y), name in sorted(grid.items(), key=lambda c: (c[0][1], c[0][0])):
-        data += struct.pack("<hhHHHH", x, y, 0, TILES[name][0], 0, 0)
+    for (x, y), tile in sorted(grid.items(), key=lambda c: (c[0][1], c[0][0])):
+        column, row = (TILES[tile][0], 0) if isinstance(tile, str) else tile
+        data += struct.pack("<hhHHHH", x, y, 0, column, row, 0)
     return base64.b64encode(data).decode()
 
 
@@ -207,6 +214,64 @@ def spawns(s, points):
         s.node(f'[node name="{name}" type="Marker2D" parent="SpawnPoints"]', position=f"Vector2({x}, {y})")
 
 
+# Everything that stands in the market: scene in scenes/market/, node name, x, y
+MARKET = (
+    ("house_thatch", "MiraHouse", 404, 150),
+    ("house_blue", "BlueHouse", 540, 144),
+    ("house_inn", "Inn", 668, 150),
+    ("house_small_blue", "SmallHouse", 384, 384),
+    ("house_small_red", "PipHouse", 694, 384),
+    ("stall_red", "StallRed", 416, 226),
+    ("stall_blue", "StallBlue", 492, 226),
+    ("stall_crimson", "StallCrimson", 588, 226),
+    ("stall_gold", "StallGold", 664, 226),
+    ("stall_brown", "StallBrown", 466, 384),
+    ("stall_purple", "StallPurple", 540, 384),
+    ("stall_sky", "StallSky", 614, 384),
+    ("blossom_tree", "BlossomTree", 540, 298),
+    ("bench", "Bench1", 484, 304),
+    ("bench", "Bench2", 596, 304),
+    ("lamp", "MarketLamp1", 356, 248),
+    ("lamp", "MarketLamp2", 728, 256),
+    ("lamp", "MarketLamp3", 440, 318),
+    ("lamp", "MarketLamp4", 640, 318),
+    ("lamp", "MarketLamp5", 508, 436),
+    ("lamp", "MarketLamp6", 572, 436),
+    ("barrel", "Barrel1", 466, 152),
+    ("barrel", "Barrel2", 482, 158),
+    ("barrel", "Barrel3", 596, 154),
+    ("barrel", "Barrel4", 428, 390),
+    ("barrel_apples", "Barrel5", 714, 226),
+    ("barrel_apples", "Barrel6", 652, 392),
+    ("crate", "Crate1", 368, 222),
+    ("crate", "Crate2", 740, 388),
+    ("crate_oranges", "Crate3", 368, 236),
+    ("crate_oranges", "Crate4", 577, 398),
+    ("crate_lettuce", "Crate5", 503, 398),
+    ("sack", "Sack1", 442, 404),
+    ("sack", "Sack2", 712, 240),
+    ("pots", "Pots1", 634, 404),
+    ("bush_berries", "Bush1", 350, 418),
+    ("bush", "Bush2", 420, 432),
+    ("bush", "Bush3", 460, 448),
+    ("bush_berries", "Bush4", 616, 440),
+    ("bush", "Bush5", 676, 428),
+    ("bush", "Bush6", 740, 160),
+    ("bush_berries", "Bush7", 344, 164),
+)
+
+
+def market(s):
+    """The stone market in the middle of the village."""
+    for piece in sorted({m[0] for m in MARKET}):
+        s.ext_res("PackedScene", f"res://scenes/market/{piece}.tscn", f"market_{piece}")
+    # Its own Y-sorted group, so it can be hidden or moved in one go
+    s.node('[node name="Market" type="Node2D" parent="Objects"]', y_sort_enabled="true")
+    for piece, name, x, y in MARKET:
+        s.node(f'[node name="{name}" parent="Objects/Market" instance=ExtResource("market_{piece}")]',
+               position=f"Vector2({x}, {y})")
+
+
 INTERIOR = "res://scenes/levels/spawn_house_interior.tscn"
 VILLAGE = "res://scenes/levels/spawn_village.tscn"
 FUTURE = "res://scenes/levels/future_area_placeholder.tscn"
@@ -259,27 +324,24 @@ def build_village():
     fill(grid, 11, 9, 12, 19, "path")    # player house -> farm
     fill(grid, 11, 16, 46, 17, "path")   # main road east
     fill(grid, 50, 16, 54, 17, "path")
-    fill(grid, 25, 8, 26, 15, "path")    # Mira's house
-    fill(grid, 35, 12, 36, 15, "path")   # Pip's house
     # Farm plot
     fill(grid, 9, 21, 19, 26, "soil")
     for r in (22, 24):
         fill(grid, 10, r, 18, r, "tilled")
-    # Pond
-    fill(grid, 30, 22, 34, 26, "water")
 
     s = Scene()
     s.ext_res("PackedScene", "res://scenes/houses/door.tscn", "8_door", "uid://b4ubcy44ovgei")
     s.ext_res("PackedScene", "res://scenes/object/tree/small_tree.tscn", "9_tree", "uid://mi126qi5e08f")
     common(s, "SpawnVillage", grid)
+    s.ext_res("TileSet", "res://tilesets/market_paving.tres", "11_paving")
+    s.node('[node name="MarketPaving" type="TileMapLayer" parent="FloorDecor"]',
+           tile_map_data=f'PackedByteArray("{encode_cells(market_paving())}")', tile_set='ExtResource("11_paving")')
     player(s, 192, 168, camera=(W * T, H * T))
 
-    # Houses: the player's has the real door scene on it, the others a placeholder door
+    # The player's house has the real door scene on it
     block(s, "Objects", "PlayerHouse", 192, 144, 80, 48, (225, 205, 160), top=24, top_color=(170, 70, 60))
     s.node('[node name="Door" parent="Objects/PlayerHouse" instance=ExtResource("8_door")]', position="Vector2(0, -8)")
-    for name, x, y, roof in (("MiraHouse", 416, 128, (60, 110, 170)), ("PipHouse", 576, 192, (80, 140, 80))):
-        block(s, "Objects", name, x, y, 64, 40, (215, 195, 165), top=20, top_color=roof)
-        block(s, f"Objects/{name}", "Door", 0, 0, 12, 18, (90, 60, 40), solid=False)
+    market(s)
 
     # Farm: fence, sign and a few placeholder crops
     fence = (150, 110, 70)
@@ -294,22 +356,21 @@ def build_village():
             block(s, "Objects", f"Crop_{c}_{r}", c * T + 8, r * T + 12, 6, 6, (70, 150, 60),
                   solid=False, top=4, top_color=top)
 
-    # Lamps along the road (glowing tops for the light/dark feel)
-    for i, x in enumerate((248, 480, 712)):
-        block(s, "Objects", f"Lamp{i + 1}", x, 252, 4, 14, (60, 55, 70), top=5, top_color=(255, 220, 120))
+    # Lamp along the road (glowing top for the light/dark feel)
+    block(s, "Objects", "Lamp1", 248, 252, 4, 14, (60, 55, 70), top=5, top_color=(255, 220, 120))
     block(s, "Objects", "LowlandsSign", 836, 252, 28, 10, (120, 80, 45), "East")
 
-    for i, (x, y) in enumerate(((88, 88), (360, 72), (680, 80), (712, 392), (400, 472),
+    for i, (x, y) in enumerate(((88, 88), (328, 112), (474, 104), (728, 440), (400, 472),
                                 (640, 456), (72, 392), (296, 200), (744, 200))):
         s.node(f'[node name="Tree{i + 1}" parent="Objects" instance=ExtResource("9_tree")]', position=f"Vector2({x}, {y})")
 
-    npc(s, "Mira", 440, 152, (60, 120, 190), (60, 30, 20),
-        ["Oh! You're up early.", "My garden's all sky-lilies this year.", "Have you seen the bridge east? Nobody knows where it goes."])
-    npc(s, "Bram", 520, 336, (110, 130, 70), (150, 150, 150),
-        ["Fish don't bite up here. Too much wind.", "Your farm plot's ready for planting, you know."], wander=20)
-    npc(s, "Pip", 600, 216, (230, 160, 50), (200, 120, 40),
-        ["I saw slimes down in the south meadow!", "Race you to the bridge!"], wander=40)
-    slimes(s, ((584, 424), (680, 416)))
+    npc(s, "Mira", 364, 172, (60, 120, 190), (60, 30, 20),
+        ["Oh! You're up early.", "My garden's all sky-lilies this year.", "Have you seen the bridge east? Nobody knows where it goes."], wander=16)
+    npc(s, "Bram", 312, 304, (110, 130, 70), (150, 150, 150),
+        ["They paved over my pond for the market. Fish never bit up here anyway.", "Your farm plot's ready for planting, you know."], wander=20)
+    npc(s, "Pip", 668, 408, (230, 160, 50), (200, 120, 40),
+        ["I saw slimes down in the south meadow!", "Race you to the bridge!"], wander=30)
+    slimes(s, ((220, 478), (340, 484)))
 
     s.node('[node name="Exits" type="Node2D" parent="."]')
     exit_area(s, "ToHouse", 192, 146, 14, 8, INTERIOR, "FromOutside")
