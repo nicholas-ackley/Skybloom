@@ -1,17 +1,27 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/inventory_ui.gd" id="1_invui"]
-[ext_resource type="Texture2D" path="res://assets/UI/inventory/book.png" id="2_book"]
+[ext_resource type="Texture2D" path="res://assets/UI/inventory/window.png" id="2_window"]
 [ext_resource type="Texture2D" path="res://assets/UI/inventory/hotbar_panel.png" id="3_hotbar"]
 [ext_resource type="Texture2D" path="res://assets/Characters/Rhen/rhen_spritesheet.png" id="4_rhen"]
+[ext_resource type="Texture2D" path="res://assets/Combat/hearts.png" id="5_hearts"]
+[ext_resource type="Texture2D" path="res://assets/UI/hud/armor_points.png" id="6_armor"]
 
-[sub_resource type="Theme" id="Theme_book"]
+[sub_resource type="Theme" id="Theme_window"]
 Label/colors/font_color = Color(0.36, 0.2, 0.12, 1)
 Label/font_sizes/font_size = 8
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
 atlas = ExtResource("4_rhen")
-region = Rect2(0, 0, 48, 48)
+region = Rect2(14, 8, 20, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_heart"]
+atlas = ExtResource("5_hearts")
+region = Rect2(0, 0, 9, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_armor"]
+atlas = ExtResource("6_armor")
+region = Rect2(0, 0, 9, 8)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hotbar"]
 texture = ExtResource("3_hotbar")
@@ -37,114 +47,112 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Book" type="TextureRect" parent="Root"]
+[node name="Window" type="TextureRect" parent="Root"]
 layout_mode = 1
-anchors_preset = 4
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 8.0
-offset_top = -104.0
-offset_right = 280.0
-offset_bottom = 88.0
+offset_left = -183.0
+offset_top = -73.0
+offset_right = 184.0
+offset_bottom = 73.0
+grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
-theme = SubResource("Theme_book")
-texture = ExtResource("2_book")
+theme = SubResource("Theme_window")
+texture = ExtResource("2_window")
 
-[node name="EquipmentGrid" type="GridContainer" parent="Root/Book"]
+[node name="Rings" type="VBoxContainer" parent="Root/Window"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 22.0
-offset_right = 56.0
-offset_bottom = 80.0
-theme_override_constants/h_separation = 4
-theme_override_constants/v_separation = 2
-columns = 2
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 30.0
+offset_bottom = 83.0
+theme_override_constants/separation = 4
 
-[node name="Portrait" type="TextureRect" parent="Root/Book"]
+[node name="Portrait" type="TextureRect" parent="Root/Window"]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 20.0
-offset_right = 118.0
-offset_bottom = 68.0
+offset_left = 35.0
+offset_top = 28.0
+offset_right = 75.0
+offset_bottom = 84.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_portrait")
+expand_mode = 1
 
-[node name="PlayerName" type="Label" parent="Root/Book"]
+[node name="PlayerName" type="Label" parent="Root/Window"]
 layout_mode = 0
-offset_left = 62.0
-offset_top = 67.0
-offset_right = 126.0
-offset_bottom = 79.0
+offset_left = 30.0
+offset_top = 90.0
+offset_right = 80.0
+offset_bottom = 102.0
 text = "Rhen"
 horizontal_alignment = 1
 
-[node name="Stats" type="GridContainer" parent="Root/Book"]
+[node name="ArmorGrid" type="GridContainer" parent="Root/Window"]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 96.0
-offset_right = 124.0
-offset_bottom = 130.0
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = -2
+offset_left = 80.0
+offset_top = 9.0
+offset_right = 126.0
+offset_bottom = 109.0
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="Health" type="Label" parent="Root/Book/Stats"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Health   100"
-
-[node name="Energy" type="Label" parent="Root/Book/Stats"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Energy  100"
-
-[node name="Gold" type="Label" parent="Root/Book/Stats"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Gold        0"
-
-[node name="Day" type="Label" parent="Root/Book/Stats"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Day          1"
-
-[node name="ItemName" type="Label" parent="Root/Book"]
+[node name="Stats" type="HBoxContainer" parent="Root/Window"]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 136.0
-offset_right = 124.0
-offset_bottom = 148.0
+offset_left = 24.0
+offset_top = 122.0
+offset_right = 110.0
+offset_bottom = 134.0
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="HealthIcon" type="TextureRect" parent="Root/Window/Stats"]
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_heart")
+
+[node name="Health" type="Label" parent="Root/Window/Stats"]
+custom_minimum_size = Vector2(26, 0)
+layout_mode = 2
+text = "5/5"
+
+[node name="ArmorIcon" type="TextureRect" parent="Root/Window/Stats"]
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_armor")
+
+[node name="Armor" type="Label" parent="Root/Window/Stats"]
+layout_mode = 2
+text = "0/0"
+
+[node name="ItemGrid" type="GridContainer" parent="Root/Window"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 7.0
+offset_right = 360.0
+offset_bottom = 95.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="ItemName" type="Label" parent="Root/Window"]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 107.0
+offset_right = 356.0
+offset_bottom = 119.0
 theme_override_colors/font_color = Color(0.24, 0.12, 0.07, 1)
 
-[node name="ItemInfo" type="Label" parent="Root/Book"]
+[node name="ItemInfo" type="Label" parent="Root/Window"]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 146.0
-offset_right = 124.0
-offset_bottom = 170.0
-theme_override_constants/line_spacing = -3
-autowrap_mode = 2
-
-[node name="ItemGrid" type="GridContainer" parent="Root/Book"]
-layout_mode = 0
-offset_left = 153.0
-offset_top = 22.0
-offset_right = 251.0
-offset_bottom = 120.0
-theme_override_constants/h_separation = 2
-theme_override_constants/v_separation = 2
-columns = 5
-
-[node name="Hint" type="Label" parent="Root/Book"]
-layout_mode = 0
-offset_left = 142.0
-offset_top = 156.0
-offset_right = 262.0
-offset_bottom = 168.0
-theme_override_colors/font_color = Color(0.55, 0.38, 0.24, 1)
-text = "I / Tab to close"
-horizontal_alignment = 1
+offset_left = 144.0
+offset_top = 119.0
+offset_right = 356.0
+offset_bottom = 131.0
 
 [node name="Hotbar" type="PanelContainer" parent="Root"]
 layout_mode = 1
@@ -164,6 +172,20 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_hotbar")
 [node name="Slots" type="HBoxContainer" parent="Root/Hotbar"]
 layout_mode = 2
 theme_override_constants/separation = 2
+
+[node name="ShieldBar" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 101.0
+offset_top = -30.0
+offset_right = 127.0
+offset_bottom = -4.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_hotbar")
 
 [node name="SelectedName" type="Label" parent="Root"]
 layout_mode = 1

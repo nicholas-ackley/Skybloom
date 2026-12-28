@@ -4,6 +4,8 @@ extends CharacterBody2D
 @export var current_tool: DataTypes.Tools = DataTypes.Tools.None
 ## Seconds you can't be hurt again after a hit (the player blinks)
 @export var safe_time_after_hit: float = 0.9
+## Stamina each blocked hit costs (you have 100). Out of stamina, the hit gets through.
+@export var block_cost: float = 25.0
 
 ## Chest height. Weapons and arrows line up with this, not with the feet.
 const CHEST := Vector2(0, -8)
@@ -11,8 +13,10 @@ const CHEST := Vector2(0, -8)
 var player_direction: Vector2
 var knockback: Vector2
 var safe_time_left: float = 0.0
+var block_time_left: float = 0.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var shield: Shield = $Shield
 
 
 func _physics_process(delta: float) -> void:
@@ -29,6 +33,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		knockback = knockback.move_toward(Vector2.ZERO, 700.0 * delta)
 
+	block_time_left -= delta
 	if safe_time_left > 0.0:
 		safe_time_left -= delta
 		var blink_on := safe_time_left > 0.0 and fmod(safe_time_left, 0.16) > 0.08
@@ -37,19 +42,27 @@ func _physics_process(delta: float) -> void:
 
 ## Enemies call this when they touch the player.
 func take_damage(amount: int, from_position: Vector2) -> void:
-	if safe_time_left > 0.0:
+	if safe_time_left > 0.0 or block_time_left > 0.0:
+		return
+	if shield.blocks(from_position) and PlayerStamina.use(block_cost):
+		block_time_left = 0.4
+		knockback = from_position.direction_to(global_position) * 70.0
+		shield.flash()
 		return
 	safe_time_left = safe_time_after_hit
 	knockback = from_position.direction_to(global_position) * 150.0
 	PlayerHealth.take_damage(amount)
 
 
-## The state to switch to if the player just clicked with a weapon, or "".
-func wanted_attack_state() -> String:
+## The state to switch to if the player just clicked with a weapon or is
+## holding up the shield, or "".
+func wanted_combat_state() -> String:
 	if current_tool == DataTypes.Tools.Sword and GameInputEvents.use_tool():
 		return "SwordSwing"
 	if current_tool == DataTypes.Tools.Bow and GameInputEvents.use_tool():
 		return "BowShot"
+	if GameInputEvents.block_input() and Inventory.get_shield() != null:
+		return "Blocking"
 	return ""
 
 

@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/weapons/shield.gd" id="1_shield"]
+[ext_resource type="Texture2D" path="res://assets/Combat/shield_held.png" id="2_shield"]
+
+[node name="Shield" type="Node2D"]
+position = Vector2(0, -7)
+script = ExtResource("1_shield")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_shield")
+hframes = 3

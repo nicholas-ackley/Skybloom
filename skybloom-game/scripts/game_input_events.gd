@@ -22,6 +22,17 @@ static func is_movement_input() -> bool:
 		return false
 	else:
 		return true
+
+## Holding Shift
+static func dash_input() -> bool:
+	return Input.is_action_pressed("dash")
+
+
+## Holding the right mouse button
+static func block_input() -> bool:
+	return !Inventory.mouse_over_ui and Input.is_action_pressed("block")
+
+
 static func use_tool() -> bool:
 	# Clicking on the hotbar or the open inventory shouldn't swing the tool
 	if Inventory.mouse_over_ui:

@@ -1,31 +1,48 @@
 class_name InventorySlotUI
 extends TextureRect
 
-## One square in the hotbar or the inventory book. Built in code by inventory_ui.gd.
+## One square in the hotbar or the inventory window. Built in code by inventory_ui.gd.
 
 signal clicked(index: int)
 signal hovered(index: int)
 
-const SLOT_TEXTURE := preload("res://assets/UI/inventory/slot.png")
-const SLOT_SELECTED_TEXTURE := preload("res://assets/UI/inventory/slot_selected.png")
+const SMALL_TEXTURE := preload("res://assets/UI/inventory/slot.png")
+const SMALL_SELECTED_TEXTURE := preload("res://assets/UI/inventory/slot_selected.png")
+const LARGE_TEXTURE := preload("res://assets/UI/inventory/slot_large.png")
+const LARGE_SELECTED_TEXTURE := preload("res://assets/UI/inventory/slot_large_selected.png")
+const HINTS_TEXTURE := preload("res://assets/UI/inventory/equipment_hints.png")
 
-## Which Inventory.slots entry this shows. -1 = decoration only (equipment placeholders).
-var index := -1
+## Which Inventory.slots entry this shows
+var index: int
+## Large slots are for the window, small ones for the hotbar
+var is_large: bool
+## Faint picture of what belongs here, shown while an equipment slot is empty
+var hint: AtlasTexture
 var icon_rect := TextureRect.new()
 var count_label := Label.new()
 
 
+func _init(slot_index: int, large: bool) -> void:
+	index = slot_index
+	is_large = large
+	if index >= Inventory.SLOT_COUNT:
+		var kind := Inventory.EQUIPMENT[index - Inventory.SLOT_COUNT]
+		hint = AtlasTexture.new()
+		hint.atlas = HINTS_TEXTURE
+		hint.region = Rect2((kind - 1) * 16, 0, 16, 16) # - 1 because None has no picture
+
+
 func _ready() -> void:
-	texture = SLOT_TEXTURE
-	custom_minimum_size = SLOT_TEXTURE.get_size()
+	texture = LARGE_TEXTURE if is_large else SMALL_TEXTURE
+	custom_minimum_size = texture.get_size()
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
-	icon_rect.position = Vector2(1, 1)
 	icon_rect.size = Vector2(16, 16)
+	icon_rect.position = (custom_minimum_size - icon_rect.size) / 2
 	icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(icon_rect)
 
-	count_label.position = Vector2(0, 7)
+	count_label.position = custom_minimum_size - Vector2(18, 11)
 	count_label.size = Vector2(18, 11)
 	count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	count_label.add_theme_font_size_override("font_size", 8)
@@ -39,16 +56,17 @@ func _ready() -> void:
 
 
 func show_slot(slot, is_selected: bool, is_held: bool) -> void:
-	texture = SLOT_SELECTED_TEXTURE if is_selected or is_held else SLOT_TEXTURE
-	icon_rect.texture = slot.item.icon if slot != null else null
+	if is_selected or is_held:
+		texture = LARGE_SELECTED_TEXTURE if is_large else SMALL_SELECTED_TEXTURE
+	else:
+		texture = LARGE_TEXTURE if is_large else SMALL_TEXTURE
+	icon_rect.texture = slot.item.icon if slot != null else hint
 	# The picked-up item fades in its old slot so you can see where it came from
 	icon_rect.modulate.a = 0.4 if is_held else 1.0
 	count_label.text = str(slot.count) if slot != null and slot.count > 1 else ""
 
 
 func _gui_input(event: InputEvent) -> void:
-	if index < 0:
-		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		clicked.emit(index)
 		accept_event()

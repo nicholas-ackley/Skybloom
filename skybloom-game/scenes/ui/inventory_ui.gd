@@ -1,25 +1,29 @@
 extends CanvasLayer
 
-## The hotbar (always on screen) and the inventory book (I or Tab to open, Esc to close).
+## The hotbar and shield slot (always on screen) and the inventory window
+## (I or Tab to open, Esc to close).
 ## Loaded as an autoload named "InventoryUI", so it shows up in every level.
 ##
 ## In the hotbar: 1-9 or the mouse wheel pick a slot. The selected item is the tool you use.
-## In the open book: click an item to pick it up, then click another slot to move it.
+## In the open window: click an item to pick it up, then click another slot to move it.
 ## Dropping onto the same item stacks them, onto a different item swaps them.
-
-const EQUIPMENT_SLOTS := 6
+## Armor and shields go in the slots around the character, or the one by the hotbar.
 
 var slot_uis: Array[InventorySlotUI] = []
 var held_index := -1
 var hovered_index := -1
 
-@onready var book: TextureRect = $Root/Book
-@onready var equipment_grid: GridContainer = $Root/Book/EquipmentGrid
-@onready var item_grid: GridContainer = $Root/Book/ItemGrid
-@onready var item_name_label: Label = $Root/Book/ItemName
-@onready var item_info_label: Label = $Root/Book/ItemInfo
+@onready var window: TextureRect = $Root/Window
+@onready var rings: VBoxContainer = $Root/Window/Rings
+@onready var armor_grid: GridContainer = $Root/Window/ArmorGrid
+@onready var item_grid: GridContainer = $Root/Window/ItemGrid
+@onready var health_label: Label = $Root/Window/Stats/Health
+@onready var armor_label: Label = $Root/Window/Stats/Armor
+@onready var item_name_label: Label = $Root/Window/ItemName
+@onready var item_info_label: Label = $Root/Window/ItemInfo
 @onready var hotbar: PanelContainer = $Root/Hotbar
 @onready var hotbar_slots: HBoxContainer = $Root/Hotbar/Slots
+@onready var shield_bar: PanelContainer = $Root/ShieldBar
 @onready var selected_name_label: Label = $Root/SelectedName
 @onready var pickup_label: Label = $Root/PickupLabel
 @onready var held_icon: TextureRect = $Root/HeldIcon
@@ -29,29 +33,37 @@ var pickup_tween: Tween
 
 func _ready() -> void:
 	for i in Inventory.SLOT_COUNT:
-		var slot_ui := InventorySlotUI.new()
-		slot_ui.index = i
-		slot_ui.clicked.connect(_on_slot_clicked)
-		slot_ui.hovered.connect(_on_slot_hovered)
 		if i < Inventory.HOTBAR_SIZE:
-			hotbar_slots.add_child(slot_ui)
+			_add_slot(hotbar_slots, i, false)
 		else:
-			item_grid.add_child(slot_ui)
-		slot_uis.append(slot_ui)
-
-	# Equipment is only a placeholder for now: empty slots with no logic behind them
-	for i in EQUIPMENT_SLOTS:
-		equipment_grid.add_child(InventorySlotUI.new())
+			_add_slot(item_grid, i, true)
+	for i in Inventory.EQUIPMENT.size():
+		var is_ring := Inventory.EQUIPMENT[i] == DataTypes.EquipSlots.Ring
+		_add_slot(rings if is_ring else armor_grid, Inventory.SLOT_COUNT + i, true)
+	# The same shield slot again, next to the hotbar
+	_add_slot(shield_bar, Inventory.SHIELD_INDEX, false)
 
 	Inventory.inventory_changed.connect(refresh)
 	Inventory.selected_slot_changed.connect(func(_index): refresh())
 	Inventory.item_added.connect(_on_item_added)
+	PlayerHealth.health_changed.connect(func(_health): _show_stats())
+	PlayerHealth.armor_changed.connect(func(_armor, _max_armor): _show_stats())
 	set_open(false)
+
+
+func _add_slot(parent: Container, index: int, is_large: bool) -> void:
+	var slot_ui := InventorySlotUI.new(index, is_large)
+	slot_ui.clicked.connect(_on_slot_clicked)
+	slot_ui.hovered.connect(_on_slot_hovered)
+	parent.add_child(slot_ui)
+	slot_uis.append(slot_ui)
 
 
 func _process(_delta: float) -> void:
 	var mouse := hotbar.get_global_mouse_position()
-	Inventory.mouse_over_ui = Inventory.is_open or hotbar.get_global_rect().has_point(mouse)
+	Inventory.mouse_over_ui = Inventory.is_open \
+		or hotbar.get_global_rect().has_point(mouse) \
+		or shield_bar.get_global_rect().has_point(mouse)
 	held_icon.position = mouse - held_icon.size / 2
 
 
@@ -80,15 +92,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func set_open(open: bool) -> void:
 	Inventory.is_open = open
-	book.visible = open
+	window.visible = open
 	held_index = -1
 	hovered_index = -1
+	_show_stats()
 	refresh()
 
 
 func _on_slot_clicked(index: int) -> void:
 	if !Inventory.is_open:
-		# Book closed: clicking the hotbar just selects
+		# Window closed: clicking the hotbar just selects
 		if index < Inventory.HOTBAR_SIZE:
 			Inventory.select_slot(index)
 		return
@@ -97,9 +110,10 @@ func _on_slot_clicked(index: int) -> void:
 		if Inventory.slots[index] != null:
 			held_index = index
 	else:
-		var from := held_index
+		if !Inventory.move_slot(held_index, index):
+			item_info_label.text = "That doesn't go there."
+			return # keep holding it
 		held_index = -1
-		Inventory.move_slot(from, index)
 	refresh()
 
 
@@ -119,9 +133,9 @@ func _on_item_added(item: ItemData, amount: int) -> void:
 
 
 func refresh() -> void:
-	for i in slot_uis.size():
-		var is_selected := i == Inventory.selected_index
-		slot_uis[i].show_slot(Inventory.slots[i], is_selected, i == held_index)
+	for slot_ui in slot_uis:
+		var i := slot_ui.index
+		slot_ui.show_slot(Inventory.slots[i], i == Inventory.selected_index, i == held_index)
 
 	var item := Inventory.get_selected_item()
 	selected_name_label.text = item.display_name if item != null and !Inventory.is_open else ""
@@ -131,14 +145,21 @@ func refresh() -> void:
 	_show_item_info()
 
 
-## Fills the box at the bottom of the left page with whatever the mouse is over.
+func _show_stats() -> void:
+	health_label.text = "%d/%d" % [PlayerHealth.health, PlayerHealth.MAX_HEALTH]
+	armor_label.text = "%d/%d" % [PlayerHealth.armor, PlayerHealth.max_armor]
+
+
+## Fills the strip below the bag with whatever the mouse is over.
 func _show_item_info() -> void:
 	var slot = Inventory.slots[hovered_index] if hovered_index != -1 else null
 	if slot == null:
 		item_name_label.text = ""
-		item_info_label.text = "Click an item to pick it up,\nthen click a slot to place it."
+		item_info_label.text = "Click an item to pick it up, then click a slot to place it."
 		return
 	item_name_label.text = slot.item.display_name
 	if slot.count > 1:
 		item_name_label.text += "  x%d" % slot.count
 	item_info_label.text = slot.item.description
+	if slot.item.armor > 0:
+		item_info_label.text += "  +%d armor" % slot.item.armor

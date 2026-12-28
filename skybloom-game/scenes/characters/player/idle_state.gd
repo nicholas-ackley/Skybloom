@@ -38,9 +38,9 @@ func _on_next_transitions() -> void:
 	if player.current_tool == DataTypes.Tools.WaterCrops && GameInputEvents.use_tool():
 		transition.emit("Watering")
 
-	var attack := player.wanted_attack_state()
-	if attack != "":
-		transition.emit(attack)
+	var combat := player.wanted_combat_state()
+	if combat != "":
+		transition.emit(combat)
 	
 func _on_enter() -> void:
 	pass

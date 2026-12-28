@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy0rxfu4xhssf"
-path="res://.godot/imported/book.png-1ebe1a700f1af3b3b32a22a78712938f.ctex"
+uid="uid://c62dkbn1ir71q"
+path="res://.godot/imported/armor_points.png-5053183f18fa409a4a29ca6b571e4230.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI/inventory/book.png"
-dest_files=["res://.godot/imported/book.png-1ebe1a700f1af3b3b32a22a78712938f.ctex"]
+source_file="res://assets/UI/hud/armor_points.png"
+dest_files=["res://.godot/imported/armor_points.png-5053183f18fa409a4a29ca6b571e4230.ctex"]
 
 [params]
 
