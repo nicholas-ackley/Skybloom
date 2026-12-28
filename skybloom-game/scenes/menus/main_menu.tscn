@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/main_menu.gd" id="script"]
+[ext_resource type="Theme" path="res://scenes/menus/menu_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/menus/menu_background.tscn" id="background"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/logo.png" id="logo"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+back_scene = "res://scenes/menus/title_screen.tscn"
+
+[node name="MenuBackground" parent="." instance=ExtResource("background")]
+layout_mode = 1
+island_shift = 110.0
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -199
+offset_top = 8
+offset_right = 199
+offset_bottom = 87
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("logo")
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190
+offset_top = -20
+offset_right = -50
+offset_bottom = 60
+grow_horizontal = 2
+theme_override_constants/separation = 8
+
+[node name="SinglePlayer" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(140, 32)
+layout_mode = 2
+text = "Single Player"
+
+[node name="Quit" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(140, 32)
+layout_mode = 2
+text = "Quit"

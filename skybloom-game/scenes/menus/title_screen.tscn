@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/title_screen.gd" id="script"]
+[ext_resource type="Theme" path="res://scenes/menus/menu_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/menus/menu_background.tscn" id="background"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/logo.png" id="logo"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="MenuBackground" parent="." instance=ExtResource("background")]
+layout_mode = 1
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -199
+offset_top = 8
+offset_right = 199
+offset_bottom = 87
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("logo")
+
+[node name="PressAnyKey" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -150
+offset_top = 104
+offset_right = 150
+offset_bottom = 128
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.25, 0.18, 1)
+theme_override_constants/outline_size = 4
+text = "Press any key"
+horizontal_alignment = 1

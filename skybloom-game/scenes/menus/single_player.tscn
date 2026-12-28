@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/single_player.gd" id="script"]
+[ext_resource type="Theme" path="res://scenes/menus/menu_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/menus/menu_background.tscn" id="background"]
+
+[node name="SinglePlayer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+back_scene = "res://scenes/menus/main_menu.tscn"
+
+[node name="MenuBackground" parent="." instance=ExtResource("background")]
+layout_mode = 1
+island_shift = 110.0
+dim = 0.45
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190
+offset_top = -140
+offset_right = 190
+offset_bottom = 140
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Panel/Rows"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 37
+text = "Single Player"
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Panel/Rows/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Empty" type="Label" parent="Panel/Rows/Scroll/List"]
+layout_mode = 2
+size_flags_vertical = 6
+horizontal_alignment = 1
+text = "No worlds yet.
+Create one to start playing."
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Play" type="Button" parent="Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Play"
+
+[node name="Create" type="Button" parent="Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "New World"
+
+[node name="Delete" type="Button" parent="Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Delete"
+
+[node name="Back" type="Button" parent="Panel/Rows/Buttons"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"

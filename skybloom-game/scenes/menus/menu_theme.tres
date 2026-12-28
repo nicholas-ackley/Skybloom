@@ -1,0 +1,141 @@
+[gd_resource type="Theme" load_steps=22 format=3]
+
+[ext_resource type="FontFile" path="res://assets/Fonts/Jersey10-Regular.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/button.png" id="button"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/button_hover.png" id="button_hover"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/button_pressed.png" id="button_pressed"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/button_disabled.png" id="button_disabled"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/panel.png" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/text_box.png" id="text_box"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/text_box_focus.png" id="text_box_focus"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/row.png" id="row"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/row_selected.png" id="row_selected"]
+
+[sub_resource type="StyleBoxEmpty" id="none"]
+
+[sub_resource type="StyleBoxTexture" id="box_button"]
+texture = ExtResource("button")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="box_button_hover"]
+texture = ExtResource("button_hover")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="box_button_pressed"]
+texture = ExtResource("button_pressed")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="box_button_disabled"]
+texture = ExtResource("button_disabled")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="box_panel"]
+texture = ExtResource("panel")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="box_text_box"]
+texture = ExtResource("text_box")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="box_text_box_focus"]
+texture = ExtResource("text_box_focus")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="box_row"]
+texture = ExtResource("row")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="box_row_selected"]
+texture = ExtResource("row_selected")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 19
+Button/colors/font_color = Color(0.96, 0.94, 0.84, 1)
+Button/colors/font_disabled_color = Color(0.62, 0.52, 0.44, 1)
+Button/colors/font_focus_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_hover_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_pressed_color = Color(1, 0.88, 0.5, 1)
+Button/styles/disabled = SubResource("box_button_disabled")
+Button/styles/focus = SubResource("box_button_hover")
+Button/styles/hover = SubResource("box_button_hover")
+Button/styles/normal = SubResource("box_button")
+Button/styles/pressed = SubResource("box_button_pressed")
+Label/colors/font_color = Color(0.36, 0.2, 0.12, 1)
+LineEdit/colors/caret_color = Color(0.36, 0.2, 0.12, 1)
+LineEdit/colors/font_color = Color(0.36, 0.2, 0.12, 1)
+LineEdit/colors/font_placeholder_color = Color(0.36, 0.2, 0.12, 0.5)
+LineEdit/styles/focus = SubResource("box_text_box_focus")
+LineEdit/styles/normal = SubResource("box_text_box")
+PanelContainer/styles/panel = SubResource("box_panel")
+WorldRow/base_type = &"Button"
+WorldRow/styles/focus = SubResource("none")
+WorldRow/styles/hover = SubResource("box_row")
+WorldRow/styles/normal = SubResource("box_row")
+WorldRow/styles/pressed = SubResource("box_row_selected")
+WorldRow/styles/hover_pressed = SubResource("box_row_selected")

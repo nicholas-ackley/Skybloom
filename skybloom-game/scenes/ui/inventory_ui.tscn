@@ -84,11 +84,12 @@ expand_mode = 1
 
 [node name="PlayerName" type="Label" parent="Root/Window"]
 layout_mode = 0
-offset_left = 30.0
+offset_left = 24.0
 offset_top = 90.0
-offset_right = 80.0
+offset_right = 86.0
 offset_bottom = 102.0
 text = "Rhen"
+clip_text = true
 horizontal_alignment = 1
 
 [node name="ArmorGrid" type="GridContainer" parent="Root/Window"]

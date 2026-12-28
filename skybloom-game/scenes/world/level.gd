@@ -8,6 +8,10 @@ extends Node2D
 
 
 func _ready() -> void:
+	# Show the look picked on the Create World screen
+	if player != null and !SavedWorlds.current.is_empty():
+		player.animated_sprite_2d.material = CharacterLook.make_material(SavedWorlds.current)
+
 	var spawn_points := get_node_or_null("SpawnPoints")
 	if player == null or spawn_points == null:
 		return

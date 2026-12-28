@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menus/menu_background.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/cloud_1.png" id="cloud_1"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/cloud_2.png" id="cloud_2"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/cloud_3.png" id="cloud_3"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/island.png" id="island"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/front_clouds.png" id="front_clouds"]
+
+[node name="MenuBackground" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Middle" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Sky" type="Sprite2D" parent="Middle"]
+texture = ExtResource("sky")
+
+[node name="Clouds" type="Node2D" parent="Middle"]
+
+[node name="Cloud1" type="Sprite2D" parent="Middle/Clouds"]
+position = Vector2(-400, -62)
+texture = ExtResource("cloud_3")
+
+[node name="Cloud2" type="Sprite2D" parent="Middle/Clouds"]
+position = Vector2(-200, -30)
+texture = ExtResource("cloud_1")
+
+[node name="Cloud3" type="Sprite2D" parent="Middle/Clouds"]
+position = Vector2(0, 12)
+texture = ExtResource("cloud_2")
+
+[node name="Cloud4" type="Sprite2D" parent="Middle/Clouds"]
+position = Vector2(200, -96)
+texture = ExtResource("cloud_1")
+
+[node name="Cloud5" type="Sprite2D" parent="Middle/Clouds"]
+position = Vector2(400, 28)
+texture = ExtResource("cloud_3")
+
+[node name="Island" type="Sprite2D" parent="Middle"]
+position = Vector2(0, 90)
+texture = ExtResource("island")
+
+[node name="FrontClouds" type="Sprite2D" parent="Middle"]
+position = Vector2(0, 164)
+texture = ExtResource("front_clouds")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.13, 0.2, 0)

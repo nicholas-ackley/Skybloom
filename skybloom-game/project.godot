@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="skybloom_game"
-run/main_scene="res://scenes/levels/spawn_house_interior.tscn"
+run/main_scene="res://scenes/menus/title_screen.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
+MenuMusic="*res://scripts/globals/menu_music.gd"
 Inventory="*res://scripts/inventory/inventory.gd"
 InventoryUI="*res://scenes/ui/inventory_ui.tscn"
 SceneManager="*res://scripts/globals/scene_manager.gd"

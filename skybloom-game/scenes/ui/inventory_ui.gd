@@ -17,6 +17,8 @@ var hovered_index := -1
 @onready var rings: VBoxContainer = $Root/Window/Rings
 @onready var armor_grid: GridContainer = $Root/Window/ArmorGrid
 @onready var item_grid: GridContainer = $Root/Window/ItemGrid
+@onready var portrait: TextureRect = $Root/Window/Portrait
+@onready var player_name_label: Label = $Root/Window/PlayerName
 @onready var health_label: Label = $Root/Window/Stats/Health
 @onready var armor_label: Label = $Root/Window/Stats/Armor
 @onready var item_name_label: Label = $Root/Window/ItemName
@@ -95,6 +97,7 @@ func set_open(open: bool) -> void:
 	window.visible = open
 	held_index = -1
 	hovered_index = -1
+	_show_character()
 	_show_stats()
 	refresh()
 
@@ -143,6 +146,12 @@ func refresh() -> void:
 	var held = Inventory.slots[held_index] if held_index != -1 else null
 	held_icon.texture = held.item.icon if held != null else null
 	_show_item_info()
+
+
+## The name and look picked on the Create World screen. Plain Rhen without one.
+func _show_character() -> void:
+	player_name_label.text = SavedWorlds.current.get("character_name", "Rhen")
+	portrait.material = CharacterLook.make_material(SavedWorlds.current)
 
 
 func _show_stats() -> void:
