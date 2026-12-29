@@ -8,6 +8,8 @@ extends Node
 signal inventory_changed
 signal selected_slot_changed(index: int)
 signal item_added(item: ItemData, amount: int)
+## Armor, a shield or a ring was put on
+signal item_equipped(item: ItemData)
 
 const HOTBAR_SIZE := 9
 const BAG_SIZE := 40
@@ -141,6 +143,11 @@ func move_slot(from_index: int, to_index: int) -> bool:
 	else:
 		slots[from_index] = to_slot
 		slots[to_index] = from_slot
+		# Swapping can also put something on when dragging worn gear onto the bag
+		if from_slot != null and to_index >= SLOT_COUNT:
+			item_equipped.emit(from_slot.item)
+		elif to_slot != null and from_index >= SLOT_COUNT:
+			item_equipped.emit(to_slot.item)
 
 	inventory_changed.emit()
 	return true

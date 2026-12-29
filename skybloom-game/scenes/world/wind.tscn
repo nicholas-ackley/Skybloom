@@ -1,12 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/world/wind.gd" id="1_wind"]
-[ext_resource type="AudioStream" path="res://assets/Sounds/wind_gust.wav" id="2_gust"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Wind/wind1.ogg" id="2_wind1"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Wind/wind2.ogg" id="3_wind2"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Wind/wind3.ogg" id="4_wind3"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Wind/wind4.ogg" id="5_wind4"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/Wind/wind5.ogg" id="6_wind5"]
 
 [node name="Wind" type="AudioStreamPlayer"]
-stream = ExtResource("2_gust")
-volume_db = -8.0
+volume_db = 6.0
 script = ExtResource("1_wind")
+variations = Array[AudioStream]([ExtResource("2_wind1"), ExtResource("3_wind2"), ExtResource("4_wind3"), ExtResource("5_wind4"), ExtResource("6_wind5")])
 
 [node name="Timer" type="Timer" parent="."]
 one_shot = true
