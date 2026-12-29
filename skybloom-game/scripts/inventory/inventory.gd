@@ -43,6 +43,10 @@ const STARTING_BAG_ITEMS: Array[ItemData] = [
 	preload("res://resources/items/leather_trousers.tres"),
 	preload("res://resources/items/leather_boots.tres"),
 ]
+## What the bow shoots. Every shot uses one up (see scenes/weapons/bow.gd).
+const ARROW := preload("res://resources/items/arrow.tres")
+## How many arrows a new game starts with
+const STARTING_ARROWS := 30
 const STARTING_SHIELD := preload("res://resources/items/wooden_shield.tres")
 
 # Each slot is either null (empty) or {"item": ItemData, "count": int}
@@ -59,6 +63,7 @@ func _ready() -> void:
 	slots.resize(SLOT_COUNT + EQUIPMENT.size())
 	for item in STARTING_ITEMS:
 		add_item(item, 1)
+	add_item(ARROW, STARTING_ARROWS)
 	for i in STARTING_BAG_ITEMS.size():
 		slots[HOTBAR_SIZE + i] = {"item": STARTING_BAG_ITEMS[i], "count": 1}
 	slots[SHIELD_INDEX] = {"item": STARTING_SHIELD, "count": 1}

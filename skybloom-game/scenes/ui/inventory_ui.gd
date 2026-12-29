@@ -180,6 +180,8 @@ func refresh() -> void:
 
 	var item := Inventory.get_selected_item()
 	selected_name_label.text = item.display_name if item != null and !Inventory.is_open else ""
+	if selected_name_label.text != "" and item.tool == DataTypes.Tools.Bow:
+		selected_name_label.text += " (arrows: %d)" % Inventory.get_count(Inventory.ARROW)
 
 	var held = Inventory.slots[held_index] if held_index != -1 else null
 	held_icon.texture = held.item.icon if held != null else null
