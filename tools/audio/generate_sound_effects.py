@@ -1,4 +1,4 @@
-"""Generates the placeholder sound effects: bow, arrow, slime, doors, wind, leaves and fire.
+"""Generates the placeholder sound effects: bow, arrow, slime, doors, wind, leaves, fire and fishing.
 
 Run from the repo root:  python3 tools/audio/generate_sound_effects.py
 Writes WAVs into skybloom-game/assets/Sounds/. Needs numpy.
@@ -161,6 +161,21 @@ def fire_crackle():
     return sound
 
 
+def pole_cast():
+    """The pole whipping through the air: a short whoosh that rises and falls."""
+    t = times(0.28)
+    swell = np.sin(np.pi * t / t[-1]) ** 2
+    return band(noise(t), 700, 2600) * swell + band(noise(t), 2500, 6000) * swell ** 4 * 0.6
+
+
+def water_plop():
+    """Something small dropping into water: a bubble sliding up in pitch, and a little spray."""
+    t = times(0.4)
+    bubble = tone(260 + 520 * np.clip(t / 0.12, 0, 1)) * np.exp(-t * 22) * np.clip(t / 0.004, 0, 1)
+    spray = band(noise(t), 1200, 5000)
+    return bubble + 0.22 * spray / spray.std() * np.exp(-t * 14)
+
+
 if __name__ == "__main__":
     save("bow_draw.wav", bow_draw(), 0.35)
     save("bow_release.wav", bow_release(), 0.7)
@@ -171,3 +186,5 @@ if __name__ == "__main__":
     save("wind_gust.wav", wind_gust(), 0.4)
     save("leaves_rustle.wav", leaves_rustle(), 0.35)
     save("fire_crackle.wav", fire_crackle(), 0.4, loops=True)
+    save("pole_cast.wav", pole_cast(), 0.35)
+    save("water_plop.wav", water_plop(), 0.5)

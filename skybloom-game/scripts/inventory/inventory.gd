@@ -32,6 +32,7 @@ const STARTING_ITEMS: Array[ItemData] = [
 	preload("res://resources/items/watering_can.tres"),
 	preload("res://resources/items/sword.tres"),
 	preload("res://resources/items/bow.tres"),
+	preload("res://resources/items/fishing_pole.tres"),
 ]
 # Starts in the bag, so there is something to try the equipment slots with
 const STARTING_BAG_ITEMS: Array[ItemData] = [

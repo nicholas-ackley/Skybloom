@@ -310,8 +310,8 @@ def build_things():
 
 # ---------- the level
 
-def tile_layer(s, parent, name, cells, tiles="village"):
-    s.node(f'[node name="{name}" type="TileMapLayer" parent="{parent}"]',
+def tile_layer(s, parent, name, cells, tiles="village", groups=""):
+    s.node(f'[node name="{name}" type="TileMapLayer" parent="{parent}"{groups}]',
            tile_map_data=f'PackedByteArray("{encode(cells)}")', tile_set=f'ExtResource("{tiles}")')
 
 
@@ -373,7 +373,8 @@ def build_village():
     tile_layer(s, ".", "Ground", ground)
     tile_layer(s, ".", "Paths", paths)
     tile_layer(s, ".", "Bridge", bridge, "2_tiles")
-    tile_layer(s, ".", "Pond", cells_for("water", in_pond))
+    tile_layer(s, ".", "Pond", cells_for("water", in_pond),
+               groups=' groups=["water"]')  # the fishing pole looks for this group
     tile_layer(s, ".", "Field", cells_for("soil", in_field))
     s.node('[node name="FloorDecor" type="Node2D" parent="."]')
     s.node('[node name="AddCenter" type="Node2D" parent="FloorDecor"]', position="Vector2(%d, %d)" % CENTER,
