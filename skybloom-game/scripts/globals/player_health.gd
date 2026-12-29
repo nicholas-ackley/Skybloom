@@ -22,6 +22,8 @@ var health := MAX_HEALTH
 var armor := 0
 var max_armor := 0
 var armor_timer := ARMOR_STEP
+## The debug console's "god" command turns this on
+var is_invincible := false
 
 
 func _ready() -> void:
@@ -40,8 +42,8 @@ func _process(delta: float) -> void:
 
 
 func take_damage(amount: int) -> void:
-	if health <= 0:
-		return # already on the way home
+	if health <= 0 or is_invincible:
+		return # already on the way home, or cheating
 	armor_timer = ARMOR_WAIT
 	var soaked := mini(armor, amount)
 	if soaked > 0:
@@ -56,12 +58,17 @@ func heal(amount: int) -> void:
 	_set_health(health + amount)
 
 
+## Full hearts and armor.
+func refill() -> void:
+	_set_health(MAX_HEALTH)
+	_set_armor(max_armor)
+
+
 func _wake_up_at_home() -> void:
 	SceneManager.change_scene(HOME_SCENE, "Start")
 	# Refill while the screen is black
 	await get_tree().create_timer(SceneManager.FADE_TIME).timeout
-	_set_health(MAX_HEALTH)
-	_set_armor(max_armor)
+	refill()
 
 
 func _on_inventory_changed() -> void:

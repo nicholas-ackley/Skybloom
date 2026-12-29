@@ -10,6 +10,10 @@ extends CharacterBody2D
 ## Chest height. Weapons and arrows line up with this, not with the feet.
 const CHEST := Vector2(0, -8)
 
+## Makes walking faster or slower in every level. The debug console's "speed"
+## command changes it.
+static var speed_multiplier := 1.0
+
 ## Where the character looks: always straight up, down, left or right, because
 ## the art only has those four. Walking can go diagonally, see walk_state.gd.
 var player_direction: Vector2

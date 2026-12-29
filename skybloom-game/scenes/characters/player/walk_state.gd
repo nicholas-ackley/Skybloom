@@ -27,7 +27,7 @@ func _on_physics_process(delta : float) -> void:
 		and PlayerStamina.use(dash_cost * delta)
 	# Legs move faster too
 	animated_sprite_2d.speed_scale = 1.6 if is_dashing else 1.0
-	player.velocity = direction * (dash_speed if is_dashing else speed)
+	player.velocity = direction * (dash_speed if is_dashing else speed) * Player.speed_multiplier
 	player.move_and_slide()
 
 
