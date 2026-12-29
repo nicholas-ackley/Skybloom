@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://btjhot122l2tf"
-path="res://.godot/imported/wind_gust.wav-eeb796dc121749965bf13f3fe46a6e18.sample"
+uid="uid://bpg8rifxtroht"
+path="res://.godot/imported/pop.wav-ba17ac614283584ea9e2c735591c99d5.sample"
 
 [deps]
 
-source_file="res://assets/Sounds/wind_gust.wav"
-dest_files=["res://.godot/imported/wind_gust.wav-eeb796dc121749965bf13f3fe46a6e18.sample"]
+source_file="res://assets/Sounds/pop.wav"
+dest_files=["res://.godot/imported/pop.wav-ba17ac614283584ea9e2c735591c99d5.sample"]
 
 [params]
 

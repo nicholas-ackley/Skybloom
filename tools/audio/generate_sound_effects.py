@@ -1,4 +1,4 @@
-"""Generates the placeholder sound effects: bow, arrow, slime, doors, wind, leaves, fire and fishing.
+"""Generates the placeholder sound effects: bow, arrow, slime, doors, leaves, fire and fishing.
 
 Run from the repo root:  python3 tools/audio/generate_sound_effects.py
 Writes WAVs into skybloom-game/assets/Sounds/. Needs numpy.
@@ -124,17 +124,6 @@ def door_close():
     return thud + knock + latch
 
 
-def wind_gust():
-    """Air swelling up and dying away, with a faint whistle at the peak."""
-    t = times(5.0)
-    swell = np.sin(np.pi * np.clip(t / 5.0, 0, 1) ** 0.8) ** 2
-    flutter = 1 + 0.25 * np.sin(2 * np.pi * 0.9 * t) + 0.15 * np.sin(2 * np.pi * 2.3 * t + 1)
-    low = band(noise(t), 120, 420)
-    high = band(noise(t), 500, 1500) * swell  # brighter as it gets stronger
-    whistle = band(noise(t), 640, 700) * swell ** 2
-    return (low / low.std() + 0.55 * high / high.std() + 0.3 * whistle / whistle.std()) * swell * flutter
-
-
 def leaves_rustle():
     """A handful of short, bright scratches."""
     t = times(0.45)
@@ -183,7 +172,7 @@ if __name__ == "__main__":
     save("slime_hit.wav", slime_hit(), 0.8)
     save("door_open.wav", door_open(), 0.45)
     save("door_close.wav", door_close(), 0.45)
-    save("wind_gust.wav", wind_gust(), 0.4)
+    noise(times(15.0))  # as much randomness as the old wind gust used, so the sounds below stay the same
     save("leaves_rustle.wav", leaves_rustle(), 0.35)
     save("fire_crackle.wav", fire_crackle(), 0.4, loops=True)
     save("pole_cast.wav", pole_cast(), 0.35)

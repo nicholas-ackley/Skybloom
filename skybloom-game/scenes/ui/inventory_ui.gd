@@ -12,6 +12,10 @@ extends CanvasLayer
 
 enum Page { ITEMS, QUESTS }
 
+## Played when armor is put on. Add the sound as assets/Sounds/equip.ogg (or .wav
+## or .mp3) and it works by itself. No file just means silence.
+const EQUIP_SOUND_PATH := "res://assets/Sounds/equip"
+
 var page := Page.ITEMS
 var slot_uis: Array[InventorySlotUI] = []
 var held_index := -1
@@ -56,6 +60,7 @@ func _ready() -> void:
 	Inventory.inventory_changed.connect(refresh)
 	Inventory.selected_slot_changed.connect(func(_index): refresh())
 	Inventory.item_added.connect(_on_item_added)
+	Inventory.item_equipped.connect(_on_item_equipped)
 	PlayerHealth.health_changed.connect(func(_health): _show_stats())
 	PlayerHealth.armor_changed.connect(func(_armor, _max_armor): _show_stats())
 	items_tab.pressed.connect(set_open.bind(true, Page.ITEMS))
@@ -157,6 +162,13 @@ func _on_item_added(item: ItemData, amount: int) -> void:
 	pickup_tween = create_tween()
 	pickup_tween.tween_interval(1.0)
 	pickup_tween.tween_property(pickup_label, "modulate:a", 0.0, 0.5)
+
+
+func _on_item_equipped(_item: ItemData) -> void:
+	for extension in [".ogg", ".wav", ".mp3"]:
+		if ResourceLoader.exists(EQUIP_SOUND_PATH + extension):
+			SoundEffect.play_everywhere(load(EQUIP_SOUND_PATH + extension))
+			return
 
 
 func refresh() -> void:

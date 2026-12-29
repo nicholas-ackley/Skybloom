@@ -11,6 +11,8 @@ extends Area2D
 ## Short wait after spawning so you can see the drop before it's picked up
 @export var pickup_delay: float = 0.4
 
+const PICKUP_SOUND := preload("res://assets/Sounds/pop.wav")
+
 
 func _ready() -> void:
 	if item == null and collectable_name != "":
@@ -28,6 +30,8 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player and item != null:
 		var leftover := Inventory.add_item(item, amount)
+		if leftover < amount:
+			SoundEffect.play(self, PICKUP_SOUND)
 		if leftover == 0:
 			get_parent().queue_free()
 		else:
