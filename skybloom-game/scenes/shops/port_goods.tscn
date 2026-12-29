@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/components/interact_prompt.tscn" id="prompt"]
+[ext_resource type="Script" path="res://scenes/shops/shop_goods.gd" id="goods"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item_data"]
+[ext_resource type="Resource" path="res://resources/items/arrow.tres" id="item_0"]
+[ext_resource type="Resource" path="res://resources/items/log.tres" id="item_1"]
+[ext_resource type="Resource" path="res://resources/items/fruits/coconut.tres" id="item_2"]
+[ext_resource type="Resource" path="res://resources/items/fruits/dragon_fruit.tres" id="item_3"]
+[ext_resource type="Resource" path="res://resources/items/fruits/coffee_bean.tres" id="item_4"]
+[ext_resource type="Resource" path="res://resources/items/fruits/date.tres" id="item_5"]
+[ext_resource type="Resource" path="res://resources/items/fruits/brazil_nut.tres" id="item_6"]
+[ext_resource type="Resource" path="res://resources/items/fruits/guava.tres" id="item_7"]
+[ext_resource type="Resource" path="res://resources/items/minerals/copper_bar.tres" id="item_8"]
+[ext_resource type="Resource" path="res://resources/items/minerals/silver_bar.tres" id="item_9"]
+[ext_resource type="Resource" path="res://resources/items/minerals/clay.tres" id="item_10"]
+[ext_resource type="Resource" path="res://resources/items/minerals/turquoise.tres" id="item_11"]
+
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(88, 24)
+
+[node name="PortGoods" instance=ExtResource("prompt")]
+script = ExtResource("goods")
+shop_name = "Port Shop"
+columns = 6
+items = Array[ExtResource("item_data")]([ExtResource("item_0"), ExtResource("item_1"), ExtResource("item_2"), ExtResource("item_3"), ExtResource("item_4"), ExtResource("item_5"), ExtResource("item_6"), ExtResource("item_7"), ExtResource("item_8"), ExtResource("item_9"), ExtResource("item_10"), ExtResource("item_11")])
+action = "Browse"
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, 16)
+shape = SubResource("reach")

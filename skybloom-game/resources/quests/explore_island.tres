@@ -9,4 +9,4 @@ title = "Explore the island"
 description = "Take a walk and get to know the place."
 goal = "Places visited"
 goal_amount = 5
-steps = Array[String](["The farm", "The pond", "The village square", "The hot air balloon", "The bridge to the east"])
+steps = Array[String](["The farm", "The pond", "The village square", "The hot air balloon", "The airship port"])

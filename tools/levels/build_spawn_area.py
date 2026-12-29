@@ -4,7 +4,6 @@ Writes, relative to skybloom-game/:
   assets/Placeholders/placeholder_tiles.png   solid-colour 16x16 tiles
   tilesets/placeholder_tileset.tres           TileSet using them (walls/water/sky are solid)
   scenes/levels/spawn_house_interior.tscn     the house you wake up in
-  scenes/levels/future_area_placeholder.tscn  where the path leads (work in progress)
 
 The village outside is written by build_village.py, which uses the helpers in here.
 
@@ -211,7 +210,7 @@ def spawns(s, points):
 
 INTERIOR = "res://scenes/levels/spawn_house_interior.tscn"
 VILLAGE = "res://scenes/levels/spawn_village.tscn"
-FUTURE = "res://scenes/levels/future_area_placeholder.tscn"
+FUTURE = "res://scenes/levels/lowlands.tscn"  # the bridge led there, build_port.py replaces it with the airship
 
 
 def build_interior():
@@ -240,31 +239,8 @@ def build_interior():
     s.write("scenes/levels/spawn_house_interior.tscn")
 
 
-def build_future_area():
-    W, H = 30, 20
-    grid = {}
-    fill(grid, 0, 0, W - 1, H - 1, "void")
-    fill(grid, 1, 1, W - 2, H - 2, "dark")
-    fill(grid, 0, 9, 20, 10, "darkpath")
-
-    s = Scene()
-    common(s, "FutureAreaPlaceholder", grid, background=(16, 20, 24))
-    player(s, 48, 168, camera=(W * T, H * T))
-    block(s, "Objects", "ComingSoonSign", 200, 136, 150, 14, (120, 80, 45), "The Lowlands: coming soon!")
-    for i, (x, y) in enumerate(((96, 136), (176, 200), (288, 136), (336, 200))):
-        block(s, "Objects", f"Lamp{i + 1}", x, y, 4, 14, (40, 45, 55), top=5, top_color=(110, 230, 220))
-    for i, (x, y) in enumerate(((120, 80), (260, 260), (400, 120), (60, 280))):
-        block(s, "Objects", f"Rock{i + 1}", x, y, 18, 12, (70, 78, 88))
-    slimes(s, ((200, 250), (290, 70), (380, 170), (400, 270)))
-    s.node('[node name="Exits" type="Node2D" parent="."]')
-    exit_area(s, "ToVillage", 8, 160, 16, 32, VILLAGE, "FromFutureArea")
-    spawns(s, {"Start": (48, 168), "FromVillage": (48, 168)})
-    s.write("scenes/levels/future_area_placeholder.tscn")
-
-
 if __name__ == "__main__":
     build_tiles_png()
     build_tileset()
     build_interior()
-    build_future_area()
     print("done", file=sys.stderr)

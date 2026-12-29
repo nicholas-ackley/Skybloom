@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/port/bob.gd" id="bob"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/port/skiff.png" id="art"]
+
+[node name="Skiff" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+offset = Vector2(0, -24)
+script = ExtResource("bob")

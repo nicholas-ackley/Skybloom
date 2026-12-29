@@ -8,6 +8,6 @@ script = ExtResource("1_note")
 id = "npc_mira"
 section = 3
 title = "Mira"
-text = "Grows sky-lilies in her garden near your friend's house. She wonders where the bridge to the east goes."
+text = "Grows sky-lilies in her garden near your friend's house. She wonders what it is like down on the ground."
 icon = ExtResource("2_icon")
 hint = "Someone with a garden, north of your house."

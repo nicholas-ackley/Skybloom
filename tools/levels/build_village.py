@@ -9,7 +9,8 @@ Writes, relative to skybloom-game/:
   scenes/levels/spawn_village.tscn        the island: roads, shops, farm, bridge east
 
 After this ran once, the scenes are meant to be edited in the Godot editor.
-Running it again OVERWRITES those edits.
+Running it again OVERWRITES those edits. After that, run place_village_props.py
+and build_port.py (it swaps the bridge for the airship port).
 
 Usage:  python3 tools/levels/build_village.py
 """

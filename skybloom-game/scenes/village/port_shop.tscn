@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/placeholder_block.gd" id="6_block"]
+[ext_resource type="Script" path="res://scenes/world/scene_exit.gd" id="exit"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/door_open.wav" id="door_sound"]
+[ext_resource type="Script" path="res://scenes/map/map_marker.gd" id="map_marker"]
+[ext_resource type="Resource" path="res://resources/notes/place_port_shop.tres" id="place_port_shop"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_doorway"]
+size = Vector2(14, 8)
+
+[node name="PortShop" type="StaticBody2D"]
+script = ExtResource("6_block")
+size = Vector2(108, 50)
+color = Color(0.565, 0.443, 0.322, 1)
+top_height = 26.0
+top_color = Color(0.690, 0.486, 0.224, 1)
+label = "Port Shop"
+
+[node name="Door" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("6_block")
+size = Vector2(14, 19)
+color = Color(0.353, 0.235, 0.157, 1)
+solid = false
+
+[node name="Enter" type="Area2D" parent="."]
+position = Vector2(0, 2)
+script = ExtResource("exit")
+target_scene = "res://scenes/levels/port_shop_interior.tscn"
+target_spawn = "FromOutside"
+sound = ExtResource("door_sound")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enter"]
+shape = SubResource("RectangleShape2D_doorway")
+
+[node name="MapMarker" type="Marker2D" parent="."]
+script = ExtResource("map_marker")
+note = ExtResource("place_port_shop")
