@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/components/interact_prompt.tscn" id="prompt"]
+[ext_resource type="Script" path="res://scenes/shops/shop_goods.gd" id="goods"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item_data"]
+[ext_resource type="Resource" path="res://resources/items/minerals/gold_ore.tres" id="item_0"]
+[ext_resource type="Resource" path="res://resources/items/minerals/gold_bar.tres" id="item_1"]
+[ext_resource type="Resource" path="res://resources/items/minerals/silver_ore.tres" id="item_2"]
+[ext_resource type="Resource" path="res://resources/items/minerals/silver_bar.tres" id="item_3"]
+[ext_resource type="Resource" path="res://resources/items/minerals/copper_ore.tres" id="item_4"]
+[ext_resource type="Resource" path="res://resources/items/minerals/copper_bar.tres" id="item_5"]
+[ext_resource type="Resource" path="res://resources/items/minerals/carnelian.tres" id="item_6"]
+[ext_resource type="Resource" path="res://resources/items/minerals/turquoise.tres" id="item_7"]
+[ext_resource type="Resource" path="res://resources/items/minerals/sand.tres" id="item_8"]
+[ext_resource type="Resource" path="res://resources/items/minerals/stone.tres" id="item_9"]
+[ext_resource type="Resource" path="res://resources/items/minerals/slate.tres" id="item_10"]
+[ext_resource type="Resource" path="res://resources/items/minerals/clay.tres" id="item_11"]
+[ext_resource type="Resource" path="res://resources/items/minerals/fire_opal.tres" id="item_12"]
+[ext_resource type="Resource" path="res://resources/items/minerals/sapphire.tres" id="item_13"]
+[ext_resource type="Resource" path="res://resources/items/minerals/emerald.tres" id="item_14"]
+[ext_resource type="Resource" path="res://resources/items/minerals/topaz.tres" id="item_15"]
+[ext_resource type="Resource" path="res://resources/items/minerals/ruby.tres" id="item_16"]
+[ext_resource type="Resource" path="res://resources/items/minerals/amethyst.tres" id="item_17"]
+[ext_resource type="Resource" path="res://resources/items/minerals/raw_fire_opal.tres" id="item_18"]
+[ext_resource type="Resource" path="res://resources/items/minerals/raw_sapphire.tres" id="item_19"]
+[ext_resource type="Resource" path="res://resources/items/minerals/raw_emerald.tres" id="item_20"]
+[ext_resource type="Resource" path="res://resources/items/minerals/raw_topaz.tres" id="item_21"]
+[ext_resource type="Resource" path="res://resources/items/minerals/raw_ruby.tres" id="item_22"]
+[ext_resource type="Resource" path="res://resources/items/minerals/raw_amethyst.tres" id="item_23"]
+
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(88, 24)
+
+[node name="BlacksmithGoods" instance=ExtResource("prompt")]
+script = ExtResource("goods")
+shop_name = "Blacksmith"
+columns = 6
+items = Array[ExtResource("item_data")]([ExtResource("item_0"), ExtResource("item_1"), ExtResource("item_2"), ExtResource("item_3"), ExtResource("item_4"), ExtResource("item_5"), ExtResource("item_6"), ExtResource("item_7"), ExtResource("item_8"), ExtResource("item_9"), ExtResource("item_10"), ExtResource("item_11"), ExtResource("item_12"), ExtResource("item_13"), ExtResource("item_14"), ExtResource("item_15"), ExtResource("item_16"), ExtResource("item_17"), ExtResource("item_18"), ExtResource("item_19"), ExtResource("item_20"), ExtResource("item_21"), ExtResource("item_22"), ExtResource("item_23")])
+action = "Browse"
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, 16)
+shape = SubResource("reach")

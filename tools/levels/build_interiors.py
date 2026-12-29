@@ -22,18 +22,18 @@ SHEET = (240, 240, 230)
 # Circles:    (node name, x, y, radius, colour, label),        x,y = middle
 # The floor starts at x 16, y 32. The door is in the middle of the bottom wall.
 ROOMS = {
-    "blacksmith": dict(tiles=(16, 11), spawn="FromBlacksmith", things=[
+    "blacksmith": dict(tiles=(16, 11), spawn="FromBlacksmith", goods="blacksmith_goods", things=[
         ("Forge", 48, 60, 40, 24, (214, 110, 50), "Forge"),
         ("WeaponRack", 200, 46, 56, 12, DARK_WOOD, "Rack"),
-        ("Counter", 152, 104, 96, 16, WOOD, "Counter"),
+        ("Counter", 152, 104, 96, 16, WOOD, ""),
         ("Anvil", 56, 100, 10, STONE, "Anvil"),
         ("Barrel", 32, 144, 8, DARK_WOOD, ""),
         ("Crate", 224, 154, 20, 16, WOOD, ""),
     ]),
-    "grocery_store": dict(tiles=(18, 11), spawn="FromGroceryStore", things=[
+    "grocery_store": dict(tiles=(18, 11), spawn="FromGroceryStore", goods="grocery_goods", things=[
         ("ShelfLeft", 56, 48, 64, 14, DARK_WOOD, "Shelf"),
         ("ShelfRight", 232, 48, 64, 14, DARK_WOOD, "Shelf"),
-        ("Counter", 144, 92, 96, 16, WOOD, "Counter"),
+        ("Counter", 144, 92, 96, 16, WOOD, ""),
         ("BinTop", 48, 108, 40, 16, (110, 145, 80), "Bin"),
         ("BinBottom", 48, 148, 40, 16, (110, 145, 80), "Bin"),
         ("BarrelTop", 244, 104, 10, DARK_WOOD, ""),
@@ -96,7 +96,7 @@ ROOMS = {
 }
 
 
-def build_room(name, tiles, spawn, things):
+def build_room(name, tiles, spawn, things, goods=""):
     w, h = tiles
     middle = w * T // 2
     bottom = h * T
@@ -116,6 +116,8 @@ def build_room(name, tiles, spawn, things):
         s.ext_res("Script", "res://scenes/world/placeholder_circle.gd", "circle")
     s.ext_res("Script", "res://scenes/world/scene_exit.gd", "7_exit")
     s.ext_res("AudioStream", "res://assets/Sounds/door_open.wav", "door_sound")
+    if goods:
+        s.ext_res("PackedScene", f"res://scenes/shops/{goods}.tscn", "goods")
 
     root = name.title().replace("_", "") + "Interior"
     s.node(f'[node name="{root}" type="Node2D" node_paths=PackedStringArray("player")]',
@@ -149,6 +151,8 @@ def build_room(name, tiles, spawn, things):
             # Anything put under Goods is drawn on top of the counter
             s.node('[node name="Goods" type="Node2D" parent="Objects/Counter"]',
                    position=f"Vector2(0, {-th // 2})")
+            if goods:
+                s.node('[node name="ShopGoods" parent="Objects/Counter/Goods" instance=ExtResource("goods")]')
 
     s.node('[node name="Camera2D" type="Camera2D" parent="."]',
            position=f"Vector2({middle}, {bottom // 2 + 4})", zoom=ZOOM)
