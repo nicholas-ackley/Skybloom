@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scenes/world/ground_detail.gd" id="ground_detail"]
 [ext_resource type="PackedScene" path="res://scenes/world/wind.tscn" id="wind"]
 [ext_resource type="PackedScene" path="res://scenes/world/birds.tscn" id="birds"]
+[ext_resource type="PackedScene" path="res://scenes/world/island_music.tscn" id="island_music"]
 [ext_resource type="PackedScene" path="res://scenes/props/bush.tscn" id="bush"]
 [ext_resource type="PackedScene" path="res://scenes/props/berry_bush.tscn" id="berry_bush"]
 [ext_resource type="PackedScene" path="res://scenes/props/tall_grass.tscn" id="tall_grass"]
@@ -1068,6 +1069,8 @@ position = Vector2(741, 900)
 [node name="Wind" parent="." instance=ExtResource("wind")]
 
 [node name="Birds" parent="." instance=ExtResource("birds")]
+
+[node name="IslandMusic" parent="." instance=ExtResource("island_music")]
 
 [node name="Exits" type="Node2D" parent="."]
 

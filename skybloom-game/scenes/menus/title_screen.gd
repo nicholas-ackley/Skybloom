@@ -16,4 +16,5 @@ func _input(event: InputEvent) -> void:
 	var is_button := event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton
 	if is_button and event.is_pressed() and !event.is_echo():
 		get_viewport().set_input_as_handled()
+		MenuSounds.click() # not a button, so it has to ask for its click
 		go_to(MAIN_MENU)
