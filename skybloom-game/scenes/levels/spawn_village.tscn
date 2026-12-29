@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/flowers_white.tscn" id="flowers_white"]
 [ext_resource type="PackedScene" path="res://scenes/props/street_lamp.tscn" id="street_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/props/fire_pit.tscn" id="fire_pit"]
+[ext_resource type="PackedScene" path="res://scenes/props/fountain.tscn" id="fountain"]
 [ext_resource type="PackedScene" uid="uid://b4ubcy44ovgei" path="res://scenes/houses/door.tscn" id="8_door"]
 [ext_resource type="PackedScene" uid="uid://mi126qi5e08f" path="res://scenes/object/tree/small_tree.tscn" id="9_tree"]
 [ext_resource type="TileSet" path="res://tilesets/village_tileset.tres" id="village"]
@@ -90,7 +91,6 @@ position = Vector2(704, 500)
 script = ExtResource("circle")
 radius = 72.0
 color = Color(0.729, 0.722, 0.745, 1)
-label = "Add Center"
 
 [node name="Objects" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -104,6 +104,9 @@ limit_left = 0
 limit_top = 0
 limit_right = 1600
 limit_bottom = 1088
+
+[node name="Fountain" parent="Objects" instance=ExtResource("fountain")]
+position = Vector2(704, 496)
 
 [node name="PlayerHouse" type="StaticBody2D" parent="Objects"]
 position = Vector2(224, 380)
