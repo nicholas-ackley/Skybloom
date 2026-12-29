@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/Combat/arrow.png" id="2_arrow"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_arrow")
+region = Rect2(0, 0, 15, 5)
+margin = Rect2(0, 5, 1, 11)
+
+[resource]
+script = ExtResource("1_item")
+id = "arrow"
+display_name = "Arrow"
+description = "The bow uses one for every shot. Most break, but some can be picked up again."
+icon = SubResource("AtlasTexture_icon")
+max_stack = 99
+tool = 0

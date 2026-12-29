@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" uid="uid://cdnslfev1lkmg" path="res://scenes/components/collectable_component.tscn" id="1_coll"]
+[ext_resource type="Resource" path="res://resources/items/arrow.tres" id="2_arrow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 10.0
+
+[node name="ArrowPickup" instance=ExtResource("1_coll")]
+item = ExtResource("2_arrow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
