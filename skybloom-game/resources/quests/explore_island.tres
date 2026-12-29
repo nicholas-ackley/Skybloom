@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = "explore_island"
+title = "Explore the island"
+description = "Take a walk and get to know the place."
+goal = "Places visited"
+goal_amount = 5
+steps = Array[String](["The farm", "The pond", "The village square", "The hot air balloon", "The bridge to the east"])

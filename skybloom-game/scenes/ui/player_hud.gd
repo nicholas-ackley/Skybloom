@@ -1,9 +1,12 @@
 extends CanvasLayer
 
-## Hearts, armor points and the stamina bar in the top left corner. The clock in
+## Hearts, armor points, the stamina bar and coins in the top left corner. The clock in
 ## the top right has its own script, clock_hud.gd.
 ## Loaded as an autoload named "PlayerHUD". It only draws; the numbers live in
-## PlayerHealth and PlayerStamina.
+## PlayerHealth, PlayerStamina and Wallet.
+##
+## It also shows short messages at the top of the screen, like quest progress.
+## From anywhere: PlayerHUD.show_message("Your bag is full.")
 
 const HEARTS_TEXTURE := preload("res://assets/Combat/hearts.png")
 const ARMOR_TEXTURE := preload("res://assets/UI/hud/armor_points.png")
@@ -27,6 +30,10 @@ const STAMINA_LOW := Color(0.86, 0.2, 0.2)
 @onready var armor_points: HBoxContainer = $Panel/Rows/ArmorPoints
 @onready var stamina_back: ColorRect = $Panel/Rows/StaminaBar/Back
 @onready var stamina_fill: ColorRect = $Panel/Rows/StaminaBar/Back/Fill
+@onready var coin_label: Label = $Panel/Rows/Coins/Amount
+@onready var message_label: Label = $Message
+
+var message_tween: Tween
 
 
 func _ready() -> void:
@@ -34,6 +41,10 @@ func _ready() -> void:
 	PlayerHealth.armor_changed.connect(_show_armor)
 	_show_hearts(PlayerHealth.health)
 	_show_armor(PlayerHealth.armor, PlayerHealth.max_armor)
+	Wallet.coins_changed.connect(_show_coins)
+	_show_coins(Wallet.coins)
+	QuestLog.quest_progressed.connect(_on_quest_progressed)
+	message_label.hide()
 
 
 func _process(_delta: float) -> void:
@@ -49,6 +60,31 @@ func _process(_delta: float) -> void:
 	# Blink while exhausted, to show that dashing has to wait
 	var blink := PlayerStamina.is_exhausted and Time.get_ticks_msec() % 400 < 200
 	stamina_fill.modulate.a = 0.4 if blink else 1.0
+
+
+## Shows a line at the top of the screen for a few seconds.
+func show_message(text: String) -> void:
+	message_label.text = text
+	message_label.modulate.a = 1.0
+	message_label.show()
+	if message_tween:
+		message_tween.kill()
+	message_tween = create_tween()
+	message_tween.tween_interval(3.0)
+	message_tween.tween_property(message_label, "modulate:a", 0.0, 0.5)
+	message_tween.tween_callback(message_label.hide)
+
+
+func _on_quest_progressed(quest: QuestData) -> void:
+	if QuestLog.is_done(quest.id):
+		show_message("Quest done: " + quest.title)
+	else:
+		var progress: int = QuestLog.get_entry(quest.id).progress
+		show_message("%s  %d/%d" % [quest.title, progress, quest.goal_amount])
+
+
+func _show_coins(coins: int) -> void:
+	coin_label.text = str(coins)
 
 
 func _show_hearts(health: int) -> void:

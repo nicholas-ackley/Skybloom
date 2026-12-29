@@ -113,7 +113,7 @@ func reel_in() -> void:
 ## Stops fishing at once, wherever the bobber is.
 func put_away() -> void:
 	if is_instance_valid(bobber):
-		bobber.queue_free()
+		bobber.finish()
 	_finish()
 
 

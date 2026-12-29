@@ -8,6 +8,8 @@ extends Node2D
 
 
 func _ready() -> void:
+	QuestLog.point_out_quests()
+
 	# Show the look picked on the Create World screen
 	if player != null and !SavedWorlds.current.is_empty():
 		player.animated_sprite_2d.material = CharacterLook.make_material(SavedWorlds.current)

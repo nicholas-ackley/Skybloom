@@ -31,6 +31,7 @@ var hovered_index := -1
 @onready var item_grid: GridContainer = $Root/Window/ItemGrid
 @onready var portrait: TextureRect = $Root/Window/Portrait
 @onready var player_name_label: Label = $Root/Window/PlayerName
+@onready var player_class_label: Label = $Root/Window/PlayerClass
 @onready var health_label: Label = $Root/Window/Stats/Health
 @onready var armor_label: Label = $Root/Window/Stats/Armor
 @onready var item_name_label: Label = $Root/Window/ItemName
@@ -63,6 +64,7 @@ func _ready() -> void:
 	Inventory.item_equipped.connect(_on_item_equipped)
 	PlayerHealth.health_changed.connect(func(_health): _show_stats())
 	PlayerHealth.armor_changed.connect(func(_armor, _max_armor): _show_stats())
+	PlayerClass.class_changed.connect(_show_character)
 	items_tab.pressed.connect(set_open.bind(true, Page.ITEMS))
 	quests_tab.pressed.connect(set_open.bind(true, Page.QUESTS))
 	set_open(false)
@@ -189,6 +191,7 @@ func refresh() -> void:
 ## The name and look picked on the Create World screen. Plain Rhen without one.
 func _show_character() -> void:
 	player_name_label.text = SavedWorlds.current.get("character_name", "Rhen")
+	player_class_label.text = PlayerClass.get_title()
 	portrait.material = CharacterLook.make_material(SavedWorlds.current)
 
 

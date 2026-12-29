@@ -10,6 +10,10 @@ extends Resource
 @export_multiline var description: String
 @export var icon: Texture2D
 @export var max_stack: int = 99
+## Coins it costs in a shop
+@export var price: int = 5
+## Coins a shop pays for it. 0 = shops don't want it.
+@export var sell_price: int = 0
 ## If this item is a tool, holding it in the hotbar lets the player use that tool.
 @export var tool: DataTypes.Tools = DataTypes.Tools.None
 ## Where this item can be worn. None = it can't.

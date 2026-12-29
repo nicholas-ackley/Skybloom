@@ -2,8 +2,51 @@
 
 [ext_resource type="Script" path="res://scenes/shops/shop_window.gd" id="1_window"]
 [ext_resource type="Texture2D" path="res://assets/UI/menu/panel.png" id="2_panel"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/button.png" id="3_button"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/button_hover.png" id="4_hover"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/button_pressed.png" id="5_pressed"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button"]
+texture = ExtResource("3_button")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hover"]
+texture = ExtResource("4_hover")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed"]
+texture = ExtResource("5_pressed")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
 
 [sub_resource type="Theme" id="Theme_window"]
+Button/colors/font_color = Color(1, 0.92, 0.72, 1)
+Button/colors/font_hover_color = Color(1, 1, 0.9, 1)
+Button/colors/font_pressed_color = Color(1, 0.92, 0.72, 1)
+Button/font_sizes/font_size = 8
+Button/styles/hover = SubResource("StyleBoxTexture_hover")
+Button/styles/normal = SubResource("StyleBoxTexture_button")
+Button/styles/pressed = SubResource("StyleBoxTexture_pressed")
 Label/colors/font_color = Color(0.36, 0.2, 0.12, 1)
 Label/font_sizes/font_size = 8
 
@@ -46,6 +89,14 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.12, 0.07, 1)
 text = "Shop"
 horizontal_alignment = 1
+
+[node name="Coins" type="Label" parent="Center/Panel/Rows"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="SellList" type="VBoxContainer" parent="Center/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 1
 
 [node name="Grid" type="GridContainer" parent="Center/Panel/Rows"]
 layout_mode = 2

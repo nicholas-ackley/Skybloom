@@ -70,7 +70,8 @@ layout_mode = 0
 offset_left = 144.0
 offset_top = 26.0
 offset_right = 356.0
-offset_bottom = 112.0
+offset_bottom = 120.0
+theme_override_constants/line_spacing = 0
 autowrap_mode = 2
 clip_text = true
 

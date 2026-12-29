@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = "first_fish"
+title = "Catch your first fish"
+description = "Cast your fishing pole into the pond. When the bobber goes under, click to reel it in. The blacksmith and the grocery store both buy fish."
+goal = "Steps done"
+goal_amount = 2
+steps = Array[String](["Catch a fish", "Sell it in a shop"])

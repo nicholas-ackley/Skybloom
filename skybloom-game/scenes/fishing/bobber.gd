@@ -7,6 +7,9 @@ extends Node2D
 ## Water is any TileMapLayer in the group "water" (select the layer, then
 ## Node > Groups). Only the solid part of a tile counts, not the grassy corners.
 ##
+## While it floats, a fish bites now and then: the bobber goes under and a "!"
+## shows. Reel in while that's happening to catch it.
+##
 ## Like an arrow, the node moves along the ground and the picture is lifted above it.
 
 signal landed_in_water
@@ -19,6 +22,8 @@ const FRAME_AIR := 0
 const FRAME_FLOATING := 1
 
 const RIPPLE_COLOR := Color(0.88, 0.96, 1.0)
+const BITE_COLOR := Color(1.0, 0.86, 0.3)
+const BITE_OUTLINE := Color(0.17, 0.09, 0.11)
 ## Seconds one ripple takes to spread and fade
 const RIPPLE_TIME := 1.1
 
@@ -34,6 +39,15 @@ enum { FLYING, FLOATING, ON_GROUND, REELING }
 ## Seconds it lies on dry ground before it comes back
 @export var ground_time: float = 0.35
 
+@export_group("Fish")
+## What you catch. Only one kind for now.
+@export var fish: ItemData
+## Seconds before a fish bites: somewhere between these two
+@export var min_wait: float = 2.0
+@export var max_wait: float = 6.0
+## Seconds you have to reel in once it bites
+@export var bite_time: float = 1.0
+
 var pole: FishingPole
 var start: Vector2
 var target: Vector2
@@ -48,6 +62,12 @@ var line_sag: float = 0.0
 ## Age of each ripple in seconds
 var ripples: Array[float] = []
 var next_ripple: float = 0.0
+## Seconds until the next bite
+var wait_left: float = 0.0
+## Above 0 while a fish is biting
+var bite_left: float = 0.0
+## The fish on the hook, or null
+var caught: ItemData
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -75,11 +95,24 @@ func reel_in() -> bool:
 		return false
 	if state == FLOATING:
 		SoundEffect.play(self, PLOP_SOUND, 1.3)
+		if bite_left > 0.0:
+			caught = fish
 	start = position
 	start_height = height
 	ripples.clear()
 	_change_state(REELING)
 	return true
+
+
+## The bobber is back. Puts the fish in the player's bag if there is one.
+func finish() -> void:
+	if caught != null:
+		if Inventory.add_item(caught) == 0:
+			QuestLog.add_step("first_fish", "Catch a fish")
+		else:
+			PlayerHUD.show_message("Your bag is full. The fish got away.")
+		caught = null
+	queue_free()
 
 
 func is_floating() -> bool:
@@ -114,6 +147,7 @@ func _land() -> void:
 		SoundEffect.play(self, PLOP_SOUND)
 		ripples = [0.0]
 		next_ripple = 0.25 # a second ring right behind the splash
+		wait_left = randf_range(min_wait, max_wait)
 		landed_in_water.emit()
 	else:
 		_change_state(ON_GROUND)
@@ -122,9 +156,12 @@ func _land() -> void:
 
 
 func _float(delta: float) -> void:
+	_wait_for_bite(delta)
 	# Dips under at the splash, then settles into a gentle bob
 	var dip := -4.0 * exp(-state_time * 5.0) * cos(state_time * 14.0)
 	height = dip + sin(state_time * TAU / bob_time) * bob_height
+	if bite_left > 0.0:
+		height = -3.0 + sin(state_time * 40.0) # tugged under
 	line_sag = move_toward(line_sag, 0.12, delta * 0.25)
 
 	for i in ripples.size():
@@ -136,6 +173,19 @@ func _float(delta: float) -> void:
 		next_ripple = ripple_every
 
 
+func _wait_for_bite(delta: float) -> void:
+	if bite_left > 0.0:
+		bite_left -= delta
+		if bite_left <= 0.0: # too late, wait for the next one
+			wait_left = randf_range(min_wait, max_wait)
+		return
+	wait_left -= delta
+	if wait_left <= 0.0:
+		bite_left = bite_time
+		ripples.append(0.0)
+		SoundEffect.play(self, PLOP_SOUND, 0.8)
+
+
 func _come_back() -> void:
 	var tip := pole.get_tip()
 	var feet := (pole.get_parent() as Node2D).position
@@ -145,7 +195,7 @@ func _come_back() -> void:
 	height = lerpf(start_height, feet.y - tip.y, t) + 10.0 * 4.0 * t * (1.0 - t)
 	line_sag = 0.0
 	if t >= 1.0:
-		queue_free()
+		finish()
 
 
 func _update_picture() -> void:
@@ -158,8 +208,20 @@ func _draw() -> void:
 		for age in ripples:
 			var t := age / RIPPLE_TIME
 			_draw_ellipse(3.0 + 9.0 * t, Color(RIPPLE_COLOR, 0.8 * (1.0 - t)), false)
+		if bite_left > 0.0:
+			_draw_bite_mark()
 	elif height > 1.0:
 		_draw_ellipse(2.5, Color(0, 0, 0, 0.25), true) # shadow
+	if caught != null:
+		draw_texture(caught.icon, Vector2(-8, -roundf(height) + 1))
+
+
+## A yellow "!" above the bobber
+func _draw_bite_mark() -> void:
+	draw_rect(Rect2(-2, -24, 4, 8), BITE_OUTLINE)
+	draw_rect(Rect2(-2, -16, 4, 4), BITE_OUTLINE)
+	draw_rect(Rect2(-1, -23, 2, 6), BITE_COLOR)
+	draw_rect(Rect2(-1, -15, 2, 2), BITE_COLOR)
 
 
 ## Rings look flat because we see the water from above at an angle.

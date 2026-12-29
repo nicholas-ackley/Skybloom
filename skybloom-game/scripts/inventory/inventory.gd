@@ -53,7 +53,7 @@ const STARTING_SHIELD := preload("res://resources/items/wooden_shield.tres")
 var slots: Array = []
 var selected_index := 0
 var is_open := false
-## True while a shop window is showing (see scenes/shops/shop_window.gd).
+## True while a shop window or the class board is showing, so clicks there don't swing tools.
 var is_shopping := false
 ## True while the mouse is over the inventory UI, so clicks there don't swing tools.
 var mouse_over_ui := false
