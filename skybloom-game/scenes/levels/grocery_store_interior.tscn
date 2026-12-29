@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scenes/world/placeholder_circle.gd" id="circle"]
 [ext_resource type="Script" path="res://scenes/world/scene_exit.gd" id="7_exit"]
 [ext_resource type="AudioStream" path="res://assets/Sounds/door_open.wav" id="door_sound"]
+[ext_resource type="PackedScene" path="res://scenes/shops/grocery_goods.tscn" id="goods"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0"]
 size = Vector2(32, 8)
@@ -65,10 +66,11 @@ position = Vector2(144, 92)
 script = ExtResource("6_block")
 size = Vector2(96, 16)
 color = Color(0.549, 0.373, 0.227, 1)
-label = "Counter"
 
 [node name="Goods" type="Node2D" parent="Objects/Counter"]
 position = Vector2(0, -8)
+
+[node name="ShopGoods" parent="Objects/Counter/Goods" instance=ExtResource("goods")]
 
 [node name="BinTop" type="StaticBody2D" parent="Objects"]
 position = Vector2(48, 108)
