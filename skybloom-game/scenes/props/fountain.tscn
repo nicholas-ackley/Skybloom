@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Objects/Fountain/fountain_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(256, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(320, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(384, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_water7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(448, 0, 64, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_water"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_water7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Fountain" type="StaticBody2D"]
+
+[node name="Water" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_water")
+autoplay = "default"
+offset = Vector2(0, -4)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(0, 8)
+polygon = PackedVector2Array(27, 0, 23, 6, 14, 11, 0, 13, -13, 11, -23, 6, -27, 0, -23, -6, -14, -11, 0, -13, 14, -11, 23, -7)

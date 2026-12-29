@@ -25,7 +25,7 @@ from build_spawn_area import (FUTURE, INTERIOR, ROOT, T, Scene, block, col, exit
                               player, slimes, spawns)
 
 W, H = 100, 68                 # map size in tiles
-CENTER = (704, 500)            # middle of the "Add Center" circle, in pixels
+CENTER = (704, 500)            # middle of the center circle, in pixels
 CIRCLE_RADIUS = 72
 BRIDGE_ROWS = (31, 32)
 
@@ -377,10 +377,14 @@ def build_village():
     tile_layer(s, ".", "Field", cells_for("soil", in_field))
     s.node('[node name="FloorDecor" type="Node2D" parent="."]')
     s.node('[node name="AddCenter" type="Node2D" parent="FloorDecor"]', position="Vector2(%d, %d)" % CENTER,
-           script='ExtResource("circle")', radius=f"{float(CIRCLE_RADIUS)}", color=col((186, 184, 190)),
-           label='"Add Center"')
+           script='ExtResource("circle")', radius=f"{float(CIRCLE_RADIUS)}", color=col((186, 184, 190)))
     s.node('[node name="Objects" type="Node2D" parent="."]', y_sort_enabled="true")
     player(s, 224, 404, camera=(W * T, H * T))
+
+    # Nick's fountain, in the middle of the center circle
+    s.ext_res("PackedScene", "res://scenes/props/fountain.tscn", "fountain")
+    s.node('[node name="Fountain" parent="Objects" instance=ExtResource("fountain")]',
+           position="Vector2(%d, %d)" % (CENTER[0], CENTER[1] - 4))
 
     # Your house has the real door scene on it
     block(s, "Objects", "PlayerHouse", 224, 380, 88, 48, (225, 205, 160), top=26, top_color=(170, 70, 60))

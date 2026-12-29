@@ -17,7 +17,10 @@ var fade: Tween
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # keep playing during scene fades
 	stream = _find_song()
-	# Start over when the song ends, whatever kind of file it is
+	# Ogg and MP3 songs loop by themselves, which leaves no pause at the loop
+	if stream is AudioStreamOggVorbis or stream is AudioStreamMP3:
+		stream.loop = true
+	# A WAV starts over here when it ends
 	finished.connect(play)
 
 
