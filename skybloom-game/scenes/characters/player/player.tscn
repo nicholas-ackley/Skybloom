@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://scenes/weapons/bow.tscn" id="14_bow"]
 [ext_resource type="Script" path="res://scenes/characters/player/block_state.gd" id="15_blockstate"]
 [ext_resource type="PackedScene" path="res://scenes/weapons/shield.tscn" id="16_shield"]
+[ext_resource type="Script" path="res://scenes/characters/player/fishing_state.gd" id="17_fishingstate"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fishing_pole.tscn" id="18_pole"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hss88"]
 atlas = ExtResource("1_rhen")
@@ -469,6 +471,12 @@ player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 shield = NodePath("../../Shield")
 
+[node name="Fishing" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite_2d", "pole")]
+script = ExtResource("17_fishingstate")
+player = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+pole = NodePath("../../FishingPole")
+
 [node name="HitComponent" parent="." instance=ExtResource("10_3xnwo")]
 
 [node name="HitComponentCollisionShape2D" type="CollisionShape2D" parent="HitComponent"]
@@ -481,3 +489,5 @@ debug_color = Color(0.96239287, 1.92523e-07, 0.5076355, 0.41960785)
 [node name="Bow" parent="." instance=ExtResource("14_bow")]
 
 [node name="Shield" parent="." instance=ExtResource("16_shield")]
+
+[node name="FishingPole" parent="." instance=ExtResource("18_pole")]

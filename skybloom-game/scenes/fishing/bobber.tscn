@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/fishing/bobber.gd" id="1_bobber"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/fishing/bobber.png" id="2_bobber"]
+
+[node name="Bobber" type="Node2D"]
+script = ExtResource("1_bobber")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_bobber")
+hframes = 2

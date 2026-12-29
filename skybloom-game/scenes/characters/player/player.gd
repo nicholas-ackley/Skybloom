@@ -67,13 +67,15 @@ func take_damage(amount: int, from_position: Vector2) -> void:
 	PlayerHealth.take_damage(amount)
 
 
-## The state to switch to if the player just clicked with a weapon or is
-## holding up the shield, or "".
+## The state to switch to if the player just clicked with a weapon or the
+## fishing pole, or is holding up the shield, or "".
 func wanted_combat_state() -> String:
 	if current_tool == DataTypes.Tools.Sword and GameInputEvents.use_tool():
 		return "SwordSwing"
 	if current_tool == DataTypes.Tools.Bow and GameInputEvents.use_tool():
 		return "BowShot"
+	if current_tool == DataTypes.Tools.FishingPole and GameInputEvents.use_tool():
+		return "Fishing"
 	if GameInputEvents.block_input() and Inventory.get_shield() != null:
 		return "Blocking"
 	return ""

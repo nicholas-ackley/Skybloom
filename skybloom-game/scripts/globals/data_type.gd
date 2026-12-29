@@ -9,6 +9,7 @@ enum Tools{
 	PlantTomato,
 	Sword,
 	Bow,
+	FishingPole,
 }
 
 ## Which equipment slot an item can be worn in. The pictures in
