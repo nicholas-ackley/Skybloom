@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/friends_house.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_note")
+id = "place_friends_house"
+section = 4
+title = "Friend's House"
+text = "Your friend lives here, just up the road from you."
+icon = ExtResource("2_icon")
+hint = "A green roof, not far from home."

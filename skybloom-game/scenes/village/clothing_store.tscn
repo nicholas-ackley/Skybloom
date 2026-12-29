@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scenes/world/placeholder_block.gd" id="6_block"]
 [ext_resource type="Script" path="res://scenes/world/scene_exit.gd" id="exit"]
 [ext_resource type="AudioStream" path="res://assets/Sounds/door_open.wav" id="door_sound"]
+[ext_resource type="Script" path="res://scenes/map/map_marker.gd" id="map_marker"]
+[ext_resource type="Resource" path="res://resources/notes/place_clothing_store.tres" id="place_clothing_store"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_doorway"]
 size = Vector2(14, 8)
@@ -31,3 +33,7 @@ sound = ExtResource("door_sound")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enter"]
 shape = SubResource("RectangleShape2D_doorway")
+
+[node name="MapMarker" type="Marker2D" parent="."]
+script = ExtResource("map_marker")
+note = ExtResource("place_clothing_store")

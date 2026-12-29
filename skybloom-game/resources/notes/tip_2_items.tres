@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/key_bag.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_note")
+id = "tip_2_items"
+section = 5
+title = "Your Things"
+text = "I or Tab: open your bag
+Q: see your quests
+1 to 9 or the mouse wheel: pick what you hold
+Click: use it"
+icon = ExtResource("2_icon")
+known_from_start = true

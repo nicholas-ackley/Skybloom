@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/class_knight.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_note")
+id = "class_knight"
+section = 1
+title = "Knight"
+text = "You chose the way of the Knight.
+
+Nothing is known about mastering it yet."
+icon = ExtResource("2_icon")
+hint = "Not your class. Classes are picked on the board in the blacksmith's shop."

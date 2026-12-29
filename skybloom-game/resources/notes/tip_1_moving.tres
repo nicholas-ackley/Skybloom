@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/key_arrows.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_note")
+id = "tip_1_moving"
+section = 5
+title = "Getting Around"
+text = "W A S D or the arrow keys: walk
+Shift: dash, as long as you have stamina
+M: map and notes"
+icon = ExtResource("2_icon")
+known_from_start = true

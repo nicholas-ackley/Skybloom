@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/slime.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_note")
+id = "slime"
+section = 0
+title = "Slime"
+text = "Squishy, green and always hungry. It squashes down just before it hops, so step aside when you see that.
+
+Touching one costs a heart. A sword swing or a few arrows are enough to pop it."
+icon = ExtResource("2_icon")
+hint = "They say something squishy lives in the south meadow."

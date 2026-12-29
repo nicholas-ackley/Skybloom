@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Items/armor/wooden_shield.png" id="2_icon"]
+[ext_resource type="Resource" path="res://resources/items/wooden_shield.tres" id="3_item"]
+
+[resource]
+script = ExtResource("1_note")
+id = "weapon_wooden_shield"
+section = 2
+title = "Wooden Shield"
+text = "Hold right-click to block hits from the front. Each block costs stamina."
+icon = ExtResource("2_icon")
+hint = "Something that keeps you safe."
+item = ExtResource("3_item")

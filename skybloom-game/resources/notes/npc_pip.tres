@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/person.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_note")
+id = "npc_pip"
+section = 3
+title = "Pip"
+text = "Always up for a race to the bridge. Pip saw the slimes in the south meadow."
+icon = ExtResource("2_icon")
+hint = "Someone who runs around east of the square."

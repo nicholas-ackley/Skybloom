@@ -38,6 +38,16 @@
 [ext_resource type="PackedScene" path="res://scenes/village/hot_air_balloon.tscn" id="hot_air_balloon"]
 [ext_resource type="PackedScene" path="res://scenes/characters/slime/slime.tscn" id="10_slime"]
 [ext_resource type="PackedScene" path="res://scenes/quests/quest_spot.tscn" id="quest_spot"]
+[ext_resource type="Script" path="res://scenes/map/map_marker.gd" id="map_marker"]
+[ext_resource type="Resource" path="res://resources/notes/place_home.tres" id="place_home"]
+[ext_resource type="Resource" path="res://resources/notes/place_farm.tres" id="place_farm"]
+[ext_resource type="Resource" path="res://resources/notes/place_pond.tres" id="place_pond"]
+[ext_resource type="Resource" path="res://resources/notes/place_square.tres" id="place_square"]
+[ext_resource type="Resource" path="res://resources/notes/place_meadow.tres" id="place_meadow"]
+[ext_resource type="Resource" path="res://resources/notes/place_bridge.tres" id="place_bridge"]
+[ext_resource type="Resource" path="res://resources/notes/npc_mira.tres" id="npc_mira"]
+[ext_resource type="Resource" path="res://resources/notes/npc_bram.tres" id="npc_bram"]
+[ext_resource type="Resource" path="res://resources/notes/npc_pip.tres" id="npc_pip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0"]
 size = Vector2(14, 8)
@@ -452,6 +462,7 @@ position = Vector2(614, 915)
 [node name="Mira" parent="Objects" instance=ExtResource("5_npc")]
 position = Vector2(412, 290)
 npc_name = "Mira"
+note = ExtResource("npc_mira")
 lines = Array[String](["Oh! You're up early.", "My garden's all sky-lilies this year."])
 question = "Have you ever crossed the bridge to the east?"
 answers = Array[String](["Yes", "No"])
@@ -463,6 +474,7 @@ wander_radius = 24.0
 [node name="Bram" parent="Objects" instance=ExtResource("5_npc")]
 position = Vector2(520, 752)
 npc_name = "Bram"
+note = ExtResource("npc_bram")
 lines = Array[String](["The pond's full of fish. Cast your line, and click when the bobber goes under.", "The shops pay good coin for a fresh one.", "Your farm plot's ready for planting, you know."])
 shirt_color = Color(0.431, 0.510, 0.275, 1)
 hair_color = Color(0.588, 0.588, 0.588, 1)
@@ -471,6 +483,7 @@ wander_radius = 16.0
 [node name="Pip" parent="Objects" instance=ExtResource("5_npc")]
 position = Vector2(890, 600)
 npc_name = "Pip"
+note = ExtResource("npc_pip")
 lines = Array[String](["I saw slimes down in the south meadow!"])
 question = "Want to race me to the bridge?"
 answers = Array[String](["You're on!", "Maybe later", "Where are the slimes?"])
@@ -1156,3 +1169,41 @@ position = Vector2(356, 282)
 
 [node name="FromBalloonist" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(812, 816)
+
+[node name="MapMarkers" type="Node2D" parent="."]
+
+[node name="Home" type="Marker2D" parent="MapMarkers"]
+position = Vector2(224, 380)
+script = ExtResource("map_marker")
+note = ExtResource("place_home")
+find_distance = 60.0
+
+[node name="Farm" type="Marker2D" parent="MapMarkers"]
+position = Vector2(304, 640)
+script = ExtResource("map_marker")
+note = ExtResource("place_farm")
+find_distance = 80.0
+
+[node name="Pond" type="Marker2D" parent="MapMarkers"]
+position = Vector2(432, 760)
+script = ExtResource("map_marker")
+note = ExtResource("place_pond")
+find_distance = 80.0
+
+[node name="Square" type="Marker2D" parent="MapMarkers"]
+position = Vector2(704, 496)
+script = ExtResource("map_marker")
+note = ExtResource("place_square")
+find_distance = 100.0
+
+[node name="SouthMeadow" type="Marker2D" parent="MapMarkers"]
+position = Vector2(640, 880)
+script = ExtResource("map_marker")
+note = ExtResource("place_meadow")
+find_distance = 110.0
+
+[node name="Bridge" type="Marker2D" parent="MapMarkers"]
+position = Vector2(1360, 512)
+script = ExtResource("map_marker")
+note = ExtResource("place_bridge")
+find_distance = 80.0

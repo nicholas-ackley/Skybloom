@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/pond.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_note")
+id = "place_pond"
+section = 4
+title = "The Pond"
+text = "Full of fish. Cast your line, and click when the bobber goes under."
+icon = ExtResource("2_icon")
+hint = "Not far from the farm."
