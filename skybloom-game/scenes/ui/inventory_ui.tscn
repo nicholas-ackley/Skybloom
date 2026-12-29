@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/inventory_ui.gd" id="1_invui"]
 [ext_resource type="Texture2D" path="res://assets/UI/inventory/window.png" id="2_window"]
@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://assets/Characters/Rhen/rhen_spritesheet.png" id="4_rhen"]
 [ext_resource type="Texture2D" path="res://assets/Combat/hearts.png" id="5_hearts"]
 [ext_resource type="Texture2D" path="res://assets/UI/hud/armor_points.png" id="6_armor"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quest_page.tscn" id="7_quests"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/row_selected.png" id="8_tab"]
 
 [sub_resource type="Theme" id="Theme_window"]
 Label/colors/font_color = Color(0.36, 0.2, 0.12, 1)
@@ -25,6 +27,17 @@ region = Rect2(0, 0, 9, 8)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hotbar"]
 texture = ExtResource("3_hotbar")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tab_selected"]
+texture = ExtResource("8_tab")
 texture_margin_left = 5.0
 texture_margin_top = 5.0
 texture_margin_right = 5.0
@@ -154,6 +167,55 @@ offset_left = 144.0
 offset_top = 119.0
 offset_right = 356.0
 offset_bottom = 131.0
+
+[node name="QuestPage" parent="Root" instance=ExtResource("7_quests")]
+visible = false
+layout_mode = 1
+
+[node name="Tabs" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -179.0
+offset_top = -93.0
+offset_right = -65.0
+offset_bottom = -73.0
+theme_override_constants/separation = 2
+
+[node name="Items" type="Button" parent="Root/Tabs"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.94, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.88, 0.5, 1)
+theme_override_colors/font_pressed_color = Color(0.36, 0.2, 0.12, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.36, 0.2, 0.12, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_hotbar")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hotbar")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tab_selected")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_tab_selected")
+toggle_mode = true
+text = "Items"
+
+[node name="Quests" type="Button" parent="Root/Tabs"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.94, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.88, 0.5, 1)
+theme_override_colors/font_pressed_color = Color(0.36, 0.2, 0.12, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.36, 0.2, 0.12, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_hotbar")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hotbar")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tab_selected")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_tab_selected")
+toggle_mode = true
+text = "Quests"
 
 [node name="Hotbar" type="PanelContainer" parent="Root"]
 layout_mode = 1

@@ -1,0 +1,84 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/quest_page.gd" id="1_page"]
+[ext_resource type="Texture2D" path="res://assets/UI/inventory/quest_window.png" id="2_window"]
+
+[sub_resource type="Theme" id="Theme_window"]
+Label/colors/font_color = Color(0.36, 0.2, 0.12, 1)
+Label/font_sizes/font_size = 8
+
+[node name="QuestPage" type="TextureRect"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.0
+offset_top = -73.0
+offset_right = 184.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = SubResource("Theme_window")
+texture = ExtResource("2_window")
+script = ExtResource("1_page")
+
+[node name="Heading" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 124.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.24, 0.12, 0.07, 1)
+text = "Quests"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 24.0
+offset_right = 127.0
+offset_bottom = 139.0
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="EmptyLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 28.0
+offset_right = 124.0
+offset_bottom = 40.0
+text = "No quests yet"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 10.0
+offset_right = 356.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.24, 0.12, 0.07, 1)
+clip_text = true
+
+[node name="Description" type="Label" parent="."]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 26.0
+offset_right = 356.0
+offset_bottom = 112.0
+autowrap_mode = 2
+clip_text = true
+
+[node name="Goal" type="Label" parent="."]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 122.0
+offset_right = 356.0
+offset_bottom = 134.0
+theme_override_colors/font_color = Color(0.24, 0.12, 0.07, 1)
+clip_text = true

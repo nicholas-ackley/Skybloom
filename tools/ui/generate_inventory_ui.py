@@ -313,6 +313,16 @@ def make_window():
     return img
 
 
+def make_quest_window():
+    """Same size as the inventory window. Left: quest list. Right: the picked quest."""
+    img = Image.new("RGBA", (LEFT_W + RIGHT_W - 1, PANEL_H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    draw_panel(d, 0, 0, LEFT_W - 1, PANEL_H - 1)
+    draw_panel(d, LEFT_W - 1, 0, LEFT_W + RIGHT_W - 2, PANEL_H - 1)
+    d.line([(10, 21), (LEFT_W - 11, 21)], fill=PAGE_DK)  # under the "Quests" heading
+    return img
+
+
 def make_slot(size, border, inner_border, fill=SLOT_FILL):
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -339,6 +349,7 @@ def save(img, folder, name):
 
 def main():
     save(make_window(), "UI/inventory", "window.png")
+    save(make_quest_window(), "UI/inventory", "quest_window.png")
     save(make_slot(18, PAGE_DK, SLOT_FILL_DK), "UI/inventory", "slot.png")
     save(make_slot(18, GOLD, GOLD_DK), "UI/inventory", "slot_selected.png")
     save(make_slot(22, PAGE_DK, PAGE_SH, (228, 202, 146, 255)), "UI/inventory", "slot_large.png")

@@ -1,7 +1,8 @@
 extends CanvasLayer
 
 ## The hotbar and shield slot (always on screen) and the inventory window
-## (I or Tab to open, Esc to close).
+## (I or Tab to open, Esc to close). Q opens the same window on its Quests tab.
+## Change the keys in Project > Project Settings > Input Map (toggle_inventory, toggle_quests).
 ## Loaded as an autoload named "InventoryUI", so it shows up in every level.
 ##
 ## In the hotbar: 1-9 or the mouse wheel pick a slot. The selected item is the tool you use.
@@ -9,11 +10,18 @@ extends CanvasLayer
 ## Dropping onto the same item stacks them, onto a different item swaps them.
 ## Armor and shields go in the slots around the character, or the one by the hotbar.
 
+enum Page { ITEMS, QUESTS }
+
+var page := Page.ITEMS
 var slot_uis: Array[InventorySlotUI] = []
 var held_index := -1
 var hovered_index := -1
 
 @onready var window: TextureRect = $Root/Window
+@onready var quest_page: QuestPage = $Root/QuestPage
+@onready var tabs: HBoxContainer = $Root/Tabs
+@onready var items_tab: Button = $Root/Tabs/Items
+@onready var quests_tab: Button = $Root/Tabs/Quests
 @onready var rings: VBoxContainer = $Root/Window/Rings
 @onready var armor_grid: GridContainer = $Root/Window/ArmorGrid
 @onready var item_grid: GridContainer = $Root/Window/ItemGrid
@@ -50,6 +58,8 @@ func _ready() -> void:
 	Inventory.item_added.connect(_on_item_added)
 	PlayerHealth.health_changed.connect(func(_health): _show_stats())
 	PlayerHealth.armor_changed.connect(func(_armor, _max_armor): _show_stats())
+	items_tab.pressed.connect(set_open.bind(true, Page.ITEMS))
+	quests_tab.pressed.connect(set_open.bind(true, Page.QUESTS))
 	set_open(false)
 
 
@@ -71,7 +81,11 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_inventory"):
-		set_open(!Inventory.is_open)
+		_toggle_page(Page.ITEMS)
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("toggle_quests"):
+		_toggle_page(Page.QUESTS)
 		get_viewport().set_input_as_handled()
 		return
 	if Inventory.is_open and event.is_action_pressed("ui_cancel"):
@@ -92,9 +106,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			Inventory.select_slot(Inventory.selected_index - 1)
 
 
-func set_open(open: bool) -> void:
+## Opens the window on this page, or closes it if this page is already showing.
+func _toggle_page(which: Page) -> void:
+	set_open(!(Inventory.is_open and page == which), which)
+
+
+func set_open(open: bool, which := Page.ITEMS) -> void:
 	Inventory.is_open = open
-	window.visible = open
+	page = which
+	window.visible = open and page == Page.ITEMS
+	quest_page.visible = open and page == Page.QUESTS
+	tabs.visible = open
+	items_tab.set_pressed_no_signal(page == Page.ITEMS)
+	quests_tab.set_pressed_no_signal(page == Page.QUESTS)
 	held_index = -1
 	hovered_index = -1
 	_show_character()
@@ -103,8 +127,8 @@ func set_open(open: bool) -> void:
 
 
 func _on_slot_clicked(index: int) -> void:
-	if !Inventory.is_open:
-		# Window closed: clicking the hotbar just selects
+	if !window.visible:
+		# Bag not showing: clicking the hotbar just selects
 		if index < Inventory.HOTBAR_SIZE:
 			Inventory.select_slot(index)
 		return
