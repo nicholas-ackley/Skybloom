@@ -2,12 +2,28 @@ class_name NPC
 extends CharacterBody2D
 
 ## A placeholder villager. Wanders around where you placed it, stops when the
-## player comes close, and says its next line when you press E.
+## player comes close, and talks in the dialog box when you press E.
 ## Drawn as simple coloured shapes until real sprites exist.
 
+## The player picked an answer to this NPC's question. index is its place in
+## "Answers", counting from 0.
+signal question_answered(index: int)
+
 @export var npc_name: String = "Villager"
-## Things this NPC says, one per press of E. Loops back to the start.
-@export var lines: Array[String] = ["Hello there!"]
+## Picture for the dialog box, 80x80 pixels. Empty = a plain silhouette.
+@export var portrait: Texture2D
+## Things this NPC says, one after the other
+@export_multiline var lines: Array[String] = ["Hello there!"]
+
+@export_group("Question")
+## Asked after the lines. Empty = no question.
+@export_multiline var question: String = ""
+## What the player can answer
+@export var answers: Array[String] = ["Yes", "No"]
+## What the NPC says back, in the same order as the answers. Can be empty.
+@export_multiline var replies: Array[String] = []
+
+@export_group("Looks and walking")
 @export var shirt_color: Color = Color(0.3, 0.5, 0.8)
 @export var hair_color: Color = Color(0.3, 0.2, 0.1)
 @export var walk_speed: float = 18.0
@@ -20,7 +36,6 @@ const SKIN_COLOR := Color(0.96, 0.8, 0.65)
 
 var home_position: Vector2
 var target_position: Vector2
-var line_index: int = 0
 var facing_left: bool = false
 var player: Node2D
 
@@ -43,19 +58,30 @@ func _physics_process(_delta: float) -> void:
 		velocity = Vector2.ZERO
 		_face(player.global_position.x - global_position.x)
 		if not speech_label.visible:
-			_say("[E] Talk")
+			speech_label.show()
 	else:
 		if speech_label.visible:
 			speech_label.hide()
-			line_index = 0
 		_walk_to_target()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and player_is_near():
-		_say(npc_name + ": " + lines[line_index % lines.size()])
-		line_index += 1
 		get_viewport().set_input_as_handled()
+		talk()
+
+
+## Says all the lines, then asks the question if there is one.
+func talk() -> void:
+	speech_label.hide()
+	for line in lines:
+		await DialogBox.say(npc_name, line, portrait)
+	if question == "":
+		return
+	var picked := await DialogBox.ask(npc_name, question, answers, portrait)
+	if picked < replies.size() and replies[picked] != "":
+		await DialogBox.say(npc_name, replies[picked], portrait)
+	question_answered.emit(picked)
 
 
 func player_is_near() -> bool:
@@ -81,11 +107,6 @@ func _pick_new_target() -> void:
 		var offset := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * wander_radius
 		target_position = home_position + offset
 	wander_timer.start(randf_range(2.0, 4.0))
-
-
-func _say(text: String) -> void:
-	speech_label.text = text
-	speech_label.show()
 
 
 func _face(x_direction: float) -> void:

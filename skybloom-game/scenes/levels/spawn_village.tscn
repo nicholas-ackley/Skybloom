@@ -451,7 +451,10 @@ position = Vector2(614, 915)
 [node name="Mira" parent="Objects" instance=ExtResource("5_npc")]
 position = Vector2(412, 290)
 npc_name = "Mira"
-lines = Array[String](["Oh! You're up early.", "My garden's all sky-lilies this year.", "Have you seen the bridge east? Nobody knows where it goes."])
+lines = Array[String](["Oh! You're up early.", "My garden's all sky-lilies this year."])
+question = "Have you ever crossed the bridge to the east?"
+answers = Array[String](["Yes", "No"])
+replies = Array[String](["Really? Then you're braver than anyone in the village!", "Me neither. Nobody knows where it goes."])
 shirt_color = Color(0.235, 0.471, 0.745, 1)
 hair_color = Color(0.235, 0.118, 0.078, 1)
 wander_radius = 24.0
@@ -467,7 +470,10 @@ wander_radius = 16.0
 [node name="Pip" parent="Objects" instance=ExtResource("5_npc")]
 position = Vector2(890, 600)
 npc_name = "Pip"
-lines = Array[String](["I saw slimes down in the south meadow!", "Race you to the bridge!"])
+lines = Array[String](["I saw slimes down in the south meadow!"])
+question = "Want to race me to the bridge?"
+answers = Array[String](["You're on!", "Maybe later", "Where are the slimes?"])
+replies = Array[String](["Ready, set... hey, wait for me!", "Aww. I'd have won anyway.", "South, past the farm. They're all squishy!"])
 shirt_color = Color(0.902, 0.627, 0.196, 1)
 hair_color = Color(0.784, 0.471, 0.157, 1)
 wander_radius = 40.0

@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" path="res://assets/Sounds/birds-isaiah658.ogg" id="2_song"]
 
 [node name="Birds" type="AudioStreamPlayer"]
+process_mode = 3
 stream = ExtResource("2_song")
 volume_db = -12.0
 script = ExtResource("1_birds")

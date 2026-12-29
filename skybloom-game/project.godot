@@ -27,6 +27,7 @@ PlayerHealth="*res://scripts/globals/player_health.gd"
 PlayerStamina="*res://scripts/globals/player_stamina.gd"
 GameClock="*res://scripts/globals/game_clock.gd"
 PlayerHUD="*res://scenes/ui/player_hud.tscn"
+DialogBox="*res://scenes/dialog/dialog_box.tscn"
 
 [display]
 

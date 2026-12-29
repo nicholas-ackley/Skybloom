@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" path="res://assets/Sounds/Wind/wind5.ogg" id="6_wind5"]
 
 [node name="Wind" type="AudioStreamPlayer"]
+process_mode = 3
 volume_db = 6.0
 script = ExtResource("1_wind")
 variations = Array[AudioStream]([ExtResource("2_wind1"), ExtResource("3_wind2"), ExtResource("4_wind3"), ExtResource("5_wind4"), ExtResource("6_wind5")])
