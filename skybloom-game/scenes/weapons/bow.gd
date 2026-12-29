@@ -4,6 +4,7 @@ extends Node2D
 ## The bow in the player's hand. Hidden until start_drawing() is called.
 ## Hold to pull the string back, then release() lets the arrow go. The further
 ## it's pulled, the faster and further the arrow flies and the more it hurts.
+## Every shot uses one arrow from the inventory.
 
 const ARROW_SCENE := preload("res://scenes/weapons/arrow.tscn")
 const RELEASE_SOUND := preload("res://assets/Sounds/bow_release.wav")
@@ -97,6 +98,8 @@ func cancel() -> void:
 
 
 func _shoot_arrow(charge: float) -> void:
+	if !Inventory.remove_item(Inventory.ARROW):
+		return
 	var player := get_parent() as Node2D
 	var arrow := ARROW_SCENE.instantiate() as Arrow
 	arrow.direction = aim

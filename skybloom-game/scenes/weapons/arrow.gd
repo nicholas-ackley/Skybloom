@@ -4,11 +4,15 @@ extends HitComponent
 ## Flies until it hits an enemy, hits something solid, or falls to the ground.
 ## Set direction, speed and hit_damage before adding it to the level (see bow.gd).
 ##
+## Most arrows break and are gone. With luck (recover_chance) one stays where it
+## landed until the player walks over it and gets it back.
+##
 ## Every arrow takes the same time to fall, so a faster one gets further.
 ##
 ## The node itself moves along the ground (so Y-sorting works); the picture and
 ## the hit shape start at chest height above it and sink as the arrow falls.
 
+const PICKUP_SCENE := preload("res://scenes/weapons/arrow_pickup.tscn")
 const HIT_SOUND := preload("res://assets/Sounds/arrow_hit.wav")
 ## How far the nose has tipped down when it lands (radians)
 const NOSE_DIP := 0.7
@@ -20,6 +24,9 @@ const NOSE_DIP := 0.7
 @export var stuck_time: float = 0.8
 ## Seconds it stays stuck in the ground after falling
 @export var ground_time: float = 2.0
+
+## Chance that a shot arrow can be picked up again: 0.18 = 18%
+@export_range(0.0, 1.0, 0.01) var recover_chance: float = 0.18
 
 var direction := Vector2.RIGHT
 var air_time: float = 0.0
@@ -69,7 +76,10 @@ func _land() -> void:
 
 func _hit_something(wait: float) -> void:
 	SoundEffect.play(self, HIT_SOUND)
-	_fade_out(wait)
+	if randf() < recover_chance:
+		_wait_for_pickup()
+	else:
+		_fade_out(wait)
 
 
 func _draw() -> void:
@@ -85,8 +95,13 @@ func get_push(_target: Node2D) -> Vector2:
 func _on_area_entered(area: Area2D) -> void:
 	var hurt := area as HurtComponent
 	if !is_stuck and hurt != null and hurt.hurt_by_weapons:
-		is_stuck = true
-		queue_free()
+		# Over the sky or water there is no ground for it to drop on
+		if tiles_below == null and randf() < recover_chance:
+			_wait_for_pickup()
+			_drop_to_ground()
+		else:
+			is_stuck = true
+			queue_free()
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -113,10 +128,28 @@ func _tile_blocks_arrows() -> bool:
 	return tile.get_custom_data("blocks_arrows")
 
 
-func _fade_out(wait: float = 0.0) -> void:
+## Stops flying and can't hurt anything any more.
+func _stop() -> void:
 	is_stuck = true
 	queue_redraw() # removes the shadow
 	set_deferred("monitorable", false)
+
+
+## Stays here until the player walks over it.
+func _wait_for_pickup() -> void:
+	_stop()
+	add_child.call_deferred(PICKUP_SCENE.instantiate())
+
+
+## Falls straight down, after bouncing off an enemy.
+func _drop_to_ground() -> void:
+	var tween := create_tween().set_parallel()
+	tween.tween_property(flight, "position", Vector2.ZERO, 0.2)
+	tween.tween_property(flight, "rotation", direction.angle() + NOSE_DIP * direction.x, 0.2)
+
+
+func _fade_out(wait: float = 0.0) -> void:
+	_stop()
 	var tween := create_tween()
 	tween.tween_interval(wait)
 	tween.tween_property(self, "modulate:a", 0.0, 0.2)
