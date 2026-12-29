@@ -60,6 +60,8 @@ func _ready() -> void:
 	_add("Testing", "bite", "", "Makes a fish bite as soon as you close the console. Cast your line first.", _bite)
 	_add("Testing", "quests", "", "Lists the quests and how far along you are.", _quests)
 	_add("Testing", "quest", "<finish or reset> <quest or all>", "Finishes a quest or starts it over.", _quest, _quest_options)
+	_add("Testing", "notes", "[all or reset]", "Fills the notes book or starts it over.", _notes,
+		func() -> Array: return ["all", "reset"])
 
 	_add("Console", "help", "[command]", "Shows the commands, or how to use one.", _help, _names_in.bind(commands))
 	_add("Console", "info", "", "Shows where you are, the frame rate and which cheats are on.", _info)
@@ -479,6 +481,18 @@ func _reset_quest(id: String) -> void:
 	entry.progress = 0
 	entry.steps_done = []
 	QuestLog.quests_changed.emit()
+
+
+func _notes(words: PackedStringArray) -> String:
+	if !words.is_empty():
+		if words[0] == "all":
+			for note in Notebook.notes:
+				Notebook.discover(note)
+		elif words[0] == "reset":
+			Notebook.start_over()
+		else:
+			return _how_to_use("notes")
+	return "You found %d of %d notes." % [Notebook.found_ids.size(), Notebook.notes.size()]
 
 #endregion
 #region Console

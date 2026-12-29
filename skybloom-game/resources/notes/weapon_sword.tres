@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Combat/sword_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://resources/items/sword.tres" id="3_item"]
+
+[resource]
+script = ExtResource("1_note")
+id = "weapon_sword"
+section = 2
+title = "Sword"
+text = "Swings so hard the wind follows. The gust pushes enemies away, but only the blade hurts them.
+
+Click to swing toward the mouse."
+icon = ExtResource("2_icon")
+hint = "A weapon you haven't held yet."
+item = ExtResource("3_item")

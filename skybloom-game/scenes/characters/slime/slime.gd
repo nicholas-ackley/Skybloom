@@ -14,6 +14,8 @@ extends CharacterBody2D
 @export var touch_damage: int = 1
 @export var touch_distance: float = 13.0
 
+## Goes into the notes book when the player beats one
+const NOTE := preload("res://resources/notes/slime.tres")
 const HIT_SOUND := preload("res://assets/Sounds/slime_hit.wav")
 
 enum State { REST, HOP, HURT, DEAD }
@@ -127,6 +129,7 @@ func _flash() -> void:
 
 func _die() -> void:
 	state = State.DEAD
+	Notebook.discover(NOTE)
 	hurt_component.set_deferred("monitoring", false)
 	queue_redraw() # removes the shadow
 	var tween := create_tween()

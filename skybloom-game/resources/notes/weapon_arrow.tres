@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Combat/arrow.png" id="2_icon"]
+[ext_resource type="Resource" path="res://resources/items/arrow.tres" id="3_item"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_icon")
+region = Rect2(0, 0, 15, 5)
+margin = Rect2(0, 5, 1, 11)
+
+[resource]
+script = ExtResource("1_note")
+id = "weapon_arrow"
+section = 2
+title = "Arrow"
+text = "Every shot uses one up. Now and then an arrow survives and you can pick it up again."
+icon = SubResource("AtlasTexture_icon")
+hint = "Something a bow needs."
+item = ExtResource("3_item")

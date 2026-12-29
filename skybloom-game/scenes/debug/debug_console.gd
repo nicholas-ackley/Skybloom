@@ -83,7 +83,7 @@ func close() -> void:
 	is_open = false
 	input.release_focus()
 	hide()
-	get_tree().paused = SceneManager.is_changing
+	get_tree().paused = SceneManager.is_changing or MapScreen.is_open
 
 
 func _on_text_submitted(line: String) -> void:

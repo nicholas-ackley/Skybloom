@@ -1,0 +1,167 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scenes/map/map_screen.gd" id="1_map"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/map_frame.png" id="2_frame"]
+[ext_resource type="PackedScene" path="res://scenes/map/notes_book.tscn" id="3_book"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/you_are_here.png" id="4_you"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/book.png" id="5_notes"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/folded_map.png" id="6_map"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/row_selected.png" id="7_tab"]
+[ext_resource type="Texture2D" path="res://assets/UI/inventory/hotbar_panel.png" id="8_panel"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tab"]
+texture = ExtResource("7_tab")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_message"]
+texture = ExtResource("8_panel")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+
+[node name="MapScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 11
+script = ExtResource("1_map")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.12, 0.7)
+
+[node name="MapPage" type="TextureRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.0
+offset_top = -156.0
+offset_right = 212.0
+offset_bottom = 156.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_frame")
+
+[node name="Picture" type="TextureRect" parent="Screen/MapPage"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 412.0
+offset_bottom = 284.0
+mouse_filter = 2
+
+[node name="Icons" type="Control" parent="Screen/MapPage/Picture"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="YouAreHere" type="TextureRect" parent="Screen/MapPage/Picture"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("4_you")
+
+[node name="PlaceName" type="Label" parent="Screen/MapPage"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 289.0
+offset_right = 412.0
+offset_bottom = 305.0
+theme_override_colors/font_color = Color(0.36, 0.2, 0.12, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NotesTab" type="Button" parent="Screen/MapPage"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 20.0
+offset_right = 478.0
+offset_bottom = 46.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.36, 0.2, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.72, 0.3, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.72, 0.3, 0.1, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_tab")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tab")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tab")
+text = "Notes"
+icon = ExtResource("5_notes")
+
+[node name="UnreadDot" type="ColorRect" parent="Screen/MapPage/NotesTab"]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 2.0
+offset_right = 56.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0.85, 0.2, 0.16, 1)
+
+[node name="NotesBook" parent="Screen" instance=ExtResource("3_book")]
+visible = false
+layout_mode = 1
+
+[node name="MapTab" type="Button" parent="Screen/NotesBook"]
+layout_mode = 0
+offset_left = 516.0
+offset_top = 20.0
+offset_right = 574.0
+offset_bottom = 46.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.36, 0.2, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.72, 0.3, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.72, 0.3, 0.1, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_tab")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tab")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tab")
+text = "Map"
+icon = ExtResource("6_map")
+
+[node name="NewNote" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -6.0
+offset_top = 48.0
+offset_right = -6.0
+offset_bottom = 68.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_message")
+vertical_alignment = 1

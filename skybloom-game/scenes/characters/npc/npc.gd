@@ -14,6 +14,8 @@ signal question_answered(index: int)
 @export var portrait: Texture2D
 ## Things this NPC says, one after the other
 @export_multiline var lines: Array[String] = ["Hello there!"]
+## Goes into the notes book after talking to them once. Can be empty.
+@export var note: NoteData
 
 @export_group("Question")
 ## Asked after the lines. Empty = no question.
@@ -76,6 +78,7 @@ func talk() -> void:
 	speech_label.hide()
 	for line in lines:
 		await DialogBox.say(npc_name, line, portrait)
+	Notebook.discover(note)
 	if question == "":
 		return
 	var picked := await DialogBox.ask(npc_name, question, answers, portrait)

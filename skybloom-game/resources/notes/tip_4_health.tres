@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Items/armor/leather_tunic.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_note")
+id = "tip_4_health"
+section = 5
+title = "Staying Alive"
+text = "Armor soaks up hits before your hearts do, and comes back when you haven't been hit for a while.
+
+Without hearts you wake up at home. You keep your things."
+icon = ExtResource("2_icon")
+known_from_start = true

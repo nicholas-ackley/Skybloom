@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/npc.tscn" id="5_npc"]
 [ext_resource type="Script" path="res://scenes/world/placeholder_block.gd" id="6_block"]
 [ext_resource type="Script" path="res://scenes/world/scene_exit.gd" id="7_exit"]
+[ext_resource type="Resource" path="res://resources/notes/npc_grandma_elm.tres" id="npc_grandma_elm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0"]
 size = Vector2(32, 8)
@@ -90,6 +91,7 @@ color = Color(0.745, 0.549, 0.196, 1)
 [node name="Grandma Elm" parent="Objects" instance=ExtResource("5_npc")]
 position = Vector2(72, 120)
 npc_name = "Grandma Elm"
+note = ExtResource("npc_grandma_elm")
 lines = Array[String](["Morning, sleepyhead!", "The wind's calm today. Good day to visit the neighbours.", "Take your sword with you. There are slimes about!"])
 shirt_color = Color(0.471, 0.353, 0.627, 1)
 hair_color = Color(0.863, 0.863, 0.882, 1)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NoteData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/notes/note_data.gd" id="1_note"]
+[ext_resource type="Texture2D" path="res://assets/Combat/bow_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://resources/items/bow.tres" id="3_item"]
+
+[resource]
+script = ExtResource("1_note")
+id = "weapon_bow"
+section = 2
+title = "Bow"
+text = "Hold the mouse button to pull it back, let go to shoot. The further you pull, the further and harder the arrow flies."
+icon = ExtResource("2_icon")
+hint = "A weapon you haven't held yet."
+item = ExtResource("3_item")

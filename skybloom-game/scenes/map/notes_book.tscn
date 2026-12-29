@@ -1,0 +1,138 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/map/notes_book.gd" id="1_book"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/map/notes_book.png" id="2_book"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/row_selected.png" id="3_light"]
+[ext_resource type="Texture2D" path="res://assets/UI/inventory/hotbar_panel.png" id="4_dark"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dark"]
+texture = ExtResource("4_dark")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_light"]
+texture = ExtResource("3_light")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[sub_resource type="Theme" id="Theme_book"]
+Button/colors/font_color = Color(0.96, 0.94, 0.84, 1)
+Button/colors/font_hover_color = Color(1, 0.88, 0.5, 1)
+Button/colors/font_hover_pressed_color = Color(0.36, 0.2, 0.12, 1)
+Button/colors/font_pressed_color = Color(0.36, 0.2, 0.12, 1)
+Button/constants/h_separation = 10
+Button/font_sizes/font_size = 16
+Button/styles/hover = SubResource("StyleBoxTexture_dark")
+Button/styles/hover_pressed = SubResource("StyleBoxTexture_light")
+Button/styles/normal = SubResource("StyleBoxTexture_dark")
+Button/styles/pressed = SubResource("StyleBoxTexture_light")
+Label/colors/font_color = Color(0.36, 0.2, 0.12, 1)
+Label/font_sizes/font_size = 8
+
+[node name="NotesBook" type="TextureRect"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -152.0
+offset_right = 260.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = SubResource("Theme_book")
+texture = ExtResource("2_book")
+script = ExtResource("1_book")
+
+[node name="Heading" type="Label" parent="."]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 10.0
+offset_right = 226.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.24, 0.12, 0.07, 1)
+theme_override_font_sizes/font_size = 16
+text = "Notes"
+horizontal_alignment = 1
+
+[node name="Sections" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 38.0
+offset_right = 226.0
+offset_bottom = 284.0
+theme_override_constants/separation = 5
+
+[node name="SectionTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 10.0
+offset_right = 498.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.24, 0.12, 0.07, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="NoteGrid" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 40.0
+offset_right = 498.0
+offset_bottom = 88.0
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 4
+columns = 8
+
+[node name="Line" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 98.0
+offset_right = 495.0
+offset_bottom = 99.0
+mouse_filter = 2
+color = Color(0.36, 0.2, 0.12, 0.4)
+
+[node name="NoteIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 108.0
+offset_right = 316.0
+offset_bottom = 140.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NoteTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 324.0
+offset_top = 113.0
+offset_right = 496.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.24, 0.12, 0.07, 1)
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+clip_text = true
+
+[node name="NoteText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 148.0
+offset_right = 496.0
+offset_bottom = 288.0
+theme_override_constants/line_spacing = 2
+autowrap_mode = 2
+clip_text = true
