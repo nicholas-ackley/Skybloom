@@ -1097,3 +1097,27 @@ position = Vector2(224, 404)
 
 [node name="FromFutureArea" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(1552, 512)
+
+[node name="FromBlacksmith" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1100, 402)
+
+[node name="FromGroceryStore" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(500, 700)
+
+[node name="FromClothingStore" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(528, 340)
+
+[node name="FromInn" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(704, 278)
+
+[node name="FromBar" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(904, 326)
+
+[node name="FromAlchemist" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1096, 752)
+
+[node name="FromFriendsHouse" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(356, 282)
+
+[node name="FromBalloonist" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(812, 816)
