@@ -78,6 +78,7 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_stones")
 
 [node name="Crackle" type="AudioStreamPlayer2D" parent="."]
+process_mode = 3
 stream = ExtResource("6_crackle")
 volume_db = -6.0
 max_distance = 180.0

@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dialog/dialog_box.gd" id="1_script"]
+[ext_resource type="Theme" path="res://scenes/menus/menu_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/panel.png" id="3_panel"]
+[ext_resource type="Texture2D" path="res://assets/UI/menu/button.png" id="4_plate"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Portraits/placeholder.png" id="5_portrait"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_text"]
+content_margin_left = 14.0
+content_margin_top = 9.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+texture = ExtResource("3_panel")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_portrait"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+texture = ExtResource("3_panel")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_name"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+texture = ExtResource("4_plate")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[node name="DialogBox" type="CanvasLayer"]
+process_mode = 3
+layer = 12
+script = ExtResource("1_script")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Box" type="HBoxContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -121.0
+offset_right = 250.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Speaker" type="VBoxContainer" parent="Screen/Box"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="PortraitFrame" type="PanelContainer" parent="Screen/Box/Speaker"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_portrait")
+
+[node name="Portrait" type="TextureRect" parent="Screen/Box/Speaker/PortraitFrame"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NamePlate" type="PanelContainer" parent="Screen/Box/Speaker"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_name")
+
+[node name="Name" type="Label" parent="Screen/Box/Speaker/NamePlate"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.84, 1)
+text = "Name"
+horizontal_alignment = 1
+
+[node name="Right" type="VBoxContainer" parent="Screen/Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="Answers" type="VBoxContainer" parent="Screen/Box/Right"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="TextPanel" type="PanelContainer" parent="Screen/Box/Right"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_text")
+
+[node name="Text" type="Label" parent="Screen/Box/Right/TextPanel"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "What they say goes here."
+autowrap_mode = 2
+visible_characters_behavior = 1
+
+[node name="NextHint" type="Label" parent="Screen/Box/Right/TextPanel"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.72, 0.3, 0.1, 1)
+text = "[E]"
