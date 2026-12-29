@@ -73,7 +73,7 @@ func _add_slot(parent: Container, index: int, is_large: bool) -> void:
 
 func _process(_delta: float) -> void:
 	var mouse := hotbar.get_global_mouse_position()
-	Inventory.mouse_over_ui = Inventory.is_open \
+	Inventory.mouse_over_ui = Inventory.is_open or Inventory.is_shopping \
 		or hotbar.get_global_rect().has_point(mouse) \
 		or shield_bar.get_global_rect().has_point(mouse)
 	held_icon.position = mouse - held_icon.size / 2
