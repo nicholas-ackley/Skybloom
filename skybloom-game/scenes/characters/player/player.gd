@@ -10,6 +10,8 @@ extends CharacterBody2D
 ## Chest height. Weapons and arrows line up with this, not with the feet.
 const CHEST := Vector2(0, -8)
 
+## Where the character looks: always straight up, down, left or right, because
+## the art only has those four. Walking can go diagonally, see walk_state.gd.
 var player_direction: Vector2
 var knockback: Vector2
 var safe_time_left: float = 0.0
@@ -25,8 +27,7 @@ func _physics_process(delta: float) -> void:
 
 	var input_dir := GameInputEvents.movement_input()
 
-	if input_dir != Vector2.ZERO:
-		player_direction = input_dir
+	face(input_dir)
 
 	if knockback != Vector2.ZERO:
 		velocity = knockback
@@ -38,6 +39,18 @@ func _physics_process(delta: float) -> void:
 		safe_time_left -= delta
 		var blink_on := safe_time_left > 0.0 and fmod(safe_time_left, 0.16) > 0.08
 		animated_sprite_2d.modulate.a = 0.35 if blink_on else 1.0
+
+
+## Turns the character to look the way it's moving. Going diagonally it keeps
+## looking the way it already did if that still fits, so it doesn't flip
+## around when you add a second key.
+func face(direction: Vector2) -> void:
+	if direction == Vector2.ZERO or player_direction.dot(direction) > 0.1:
+		return
+	if absf(direction.x) >= absf(direction.y):
+		player_direction = Vector2.RIGHT if direction.x > 0.0 else Vector2.LEFT
+	else:
+		player_direction = Vector2.DOWN if direction.y > 0.0 else Vector2.UP
 
 
 ## Enemies call this when they touch the player.

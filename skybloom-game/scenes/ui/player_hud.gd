@@ -1,6 +1,7 @@
 extends CanvasLayer
 
-## Hearts, armor points and the stamina bar in the top left corner.
+## Hearts, armor points and the stamina bar in the top left corner. The clock in
+## the top right has its own script, clock_hud.gd.
 ## Loaded as an autoload named "PlayerHUD". It only draws; the numbers live in
 ## PlayerHealth and PlayerStamina.
 

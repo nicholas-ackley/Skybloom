@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/placeholder_block.gd" id="6_block"]
+[ext_resource type="PackedScene" path="res://scenes/components/interact_prompt.tscn" id="prompt"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/door_open.wav" id="door_sound"]
+
+[node name="ClothingStore" type="StaticBody2D"]
+script = ExtResource("6_block")
+size = Vector2(100, 50)
+color = Color(0.886, 0.745, 0.800, 1)
+top_height = 26.0
+top_color = Color(0.643, 0.376, 0.549, 1)
+label = "Clothing Store"
+
+[node name="Door" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("6_block")
+size = Vector2(14, 19)
+color = Color(0.353, 0.235, 0.157, 1)
+solid = false
+
+[node name="InteractPrompt" parent="." instance=ExtResource("prompt")]
+position = Vector2(0, 6)
+action = "Knock"
+lines = Array[String](["New outfits are still being sewn."])
+sound = ExtResource("door_sound")

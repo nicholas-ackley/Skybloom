@@ -36,7 +36,7 @@ y_sort_enabled = true
 position = Vector2(48, 168)
 
 [node name="Camera2D" type="Camera2D" parent="Objects/Player"]
-zoom = Vector2(2, 2)
+zoom = Vector2(1.7, 1.7)
 limit_left = 0
 limit_top = 0
 limit_right = 480

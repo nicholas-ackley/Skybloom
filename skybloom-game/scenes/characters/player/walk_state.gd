@@ -16,17 +16,12 @@ func _on_process(_delta : float) -> void:
 func _on_physics_process(delta : float) -> void:
 	var direction: Vector2 = GameInputEvents.movement_input()
 	
-	if direction == Vector2.UP:
-		animated_sprite_2d.play("walk_back")
-	elif direction == Vector2.RIGHT:
-		animated_sprite_2d.play("walk_right")
-	elif direction == Vector2.DOWN:
-		animated_sprite_2d.play("walk_front")
-	elif direction == Vector2.LEFT:
-		animated_sprite_2d.play("walk_left")
-	
-	if direction != Vector2.ZERO:
-		player.player_direction = direction
+	player.face(direction)
+	match player.player_direction:
+		Vector2.UP: animated_sprite_2d.play("walk_back")
+		Vector2.RIGHT: animated_sprite_2d.play("walk_right")
+		Vector2.DOWN: animated_sprite_2d.play("walk_front")
+		Vector2.LEFT: animated_sprite_2d.play("walk_left")
 	
 	var is_dashing := direction != Vector2.ZERO and GameInputEvents.dash_input() \
 		and PlayerStamina.use(dash_cost * delta)

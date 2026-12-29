@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/Sounds/door_open.wav" id="door_sound"]
 [ext_resource type="Script" path="res://scenes/world/level.gd" id="1_level"]
 [ext_resource type="TileSet" path="res://tilesets/placeholder_tileset.tres" id="2_tiles"]
 [ext_resource type="PackedScene" uid="uid://cki8tavtw740x" path="res://scenes/characters/player/player.tscn" id="3_player"]
@@ -96,7 +97,7 @@ wander_radius = 16.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(112, 84)
-zoom = Vector2(2, 2)
+zoom = Vector2(1.7, 1.7)
 
 [node name="Exits" type="Node2D" parent="."]
 
@@ -105,6 +106,7 @@ position = Vector2(112, 166)
 script = ExtResource("7_exit")
 target_scene = "res://scenes/levels/spawn_village.tscn"
 target_spawn = "FromHouse"
+sound = ExtResource("door_sound")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ToVillage"]
 shape = SubResource("RectangleShape2D_0")

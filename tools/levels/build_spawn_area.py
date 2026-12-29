@@ -4,8 +4,9 @@ Writes, relative to skybloom-game/:
   assets/Placeholders/placeholder_tiles.png   solid-colour 16x16 tiles
   tilesets/placeholder_tileset.tres           TileSet using them (walls/water/sky are solid)
   scenes/levels/spawn_house_interior.tscn     the house you wake up in
-  scenes/levels/spawn_village.tscn            outside: houses, farm, path east
   scenes/levels/future_area_placeholder.tscn  where the path leads (work in progress)
+
+The village outside is written by build_village.py, which uses the helpers in here.
 
 After this ran once, the scenes are meant to be edited in the Godot editor.
 Running it again OVERWRITES those edits.
@@ -21,6 +22,7 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "skybloom-game")
 T = 16
+ZOOM = "Vector2(1.7, 1.7)"  # smaller = shows more of the map
 
 # name: (atlas column, colour, solid)
 TILES = {
@@ -175,7 +177,7 @@ def block(s, parent, name, x, y, w, h, color, label="", solid=True, top=0, top_c
 def player(s, x, y, camera=None):
     s.node('[node name="Player" parent="Objects" instance=ExtResource("3_player")]', position=f"Vector2({x}, {y})")
     if camera:
-        s.node('[node name="Camera2D" type="Camera2D" parent="Objects/Player"]', zoom="Vector2(2, 2)",
+        s.node('[node name="Camera2D" type="Camera2D" parent="Objects/Player"]', zoom=ZOOM,
                limit_left="0", limit_top="0", limit_right=str(camera[0]), limit_bottom=str(camera[1]))
 
 
@@ -231,91 +233,11 @@ def build_interior():
     npc(s, "Grandma Elm", 72, 120, (120, 90, 160), (220, 220, 225),
         ["Morning, sleepyhead!", "The wind's calm today. Good day to visit the neighbours.",
          "Take your sword with you. There are slimes about!"], wander=16)
-    s.node('[node name="Camera2D" type="Camera2D" parent="."]', position="Vector2(112, 84)", zoom="Vector2(2, 2)")
+    s.node('[node name="Camera2D" type="Camera2D" parent="."]', position="Vector2(112, 84)", zoom=ZOOM)
     s.node('[node name="Exits" type="Node2D" parent="."]')
     exit_area(s, "ToVillage", 112, 166, 32, 8, VILLAGE, "FromHouse")
     spawns(s, {"Start": (40, 100), "FromOutside": (112, 138)})
     s.write("scenes/levels/spawn_house_interior.tscn")
-
-
-def build_village():
-    W, H = 56, 36
-    grid = {}
-    fill(grid, 0, 0, W - 1, H - 1, "sky")
-    # The floating island, with rounded corners and a cliff underneath
-    for y in range(3, 31):
-        for x in range(3, 47):
-            dx = min(x - 3, 46 - x)
-            dy = min(y - 3, 30 - y)
-            if dx + dy >= 2:
-                grid[(x, y)] = "grass2" if (x * 7 + y * 13) % 11 == 0 else "grass"
-    for x in range(5, 45):
-        fill(grid, x, 31, x, 32, "cliff")
-    # Small landing on the east, reached by a bridge
-    fill(grid, 50, 13, 54, 20, "grass")
-    fill(grid, 50, 21, 54, 21, "cliff")
-    fill(grid, 47, 16, 49, 17, "bridge")
-    # Paths
-    fill(grid, 11, 9, 12, 19, "path")    # player house -> farm
-    fill(grid, 11, 16, 46, 17, "path")   # main road east
-    fill(grid, 50, 16, 54, 17, "path")
-    fill(grid, 25, 8, 26, 15, "path")    # Mira's house
-    fill(grid, 35, 12, 36, 15, "path")   # Pip's house
-    # Farm plot
-    fill(grid, 9, 21, 19, 26, "soil")
-    for r in (22, 24):
-        fill(grid, 10, r, 18, r, "tilled")
-    # Pond
-    fill(grid, 30, 22, 34, 26, "water")
-
-    s = Scene()
-    s.ext_res("PackedScene", "res://scenes/houses/door.tscn", "8_door", "uid://b4ubcy44ovgei")
-    s.ext_res("PackedScene", "res://scenes/object/tree/small_tree.tscn", "9_tree", "uid://mi126qi5e08f")
-    common(s, "SpawnVillage", grid)
-    player(s, 192, 168, camera=(W * T, H * T))
-
-    # Houses: the player's has the real door scene on it, the others a placeholder door
-    block(s, "Objects", "PlayerHouse", 192, 144, 80, 48, (225, 205, 160), top=24, top_color=(170, 70, 60))
-    s.node('[node name="Door" parent="Objects/PlayerHouse" instance=ExtResource("8_door")]', position="Vector2(0, -8)")
-    for name, x, y, roof in (("MiraHouse", 416, 128, (60, 110, 170)), ("PipHouse", 576, 192, (80, 140, 80))):
-        block(s, "Objects", name, x, y, 64, 40, (215, 195, 165), top=20, top_color=roof)
-        block(s, f"Objects/{name}", "Door", 0, 0, 12, 18, (90, 60, 40), solid=False)
-
-    # Farm: fence, sign and a few placeholder crops
-    fence = (150, 110, 70)
-    block(s, "Objects", "FenceTopLeft", 152, 324, 48, 4, fence)
-    block(s, "Objects", "FenceTopRight", 272, 324, 128, 4, fence)
-    block(s, "Objects", "FenceBottom", 232, 452, 208, 4, fence)
-    block(s, "Objects", "FenceLeft", 130, 452, 4, 128, fence)
-    block(s, "Objects", "FenceRight", 334, 452, 4, 128, fence)
-    block(s, "Objects", "FarmSign", 158, 312, 22, 10, (120, 80, 45), "Farm")
-    for r, top in ((22, (90, 190, 80)), (24, (150, 90, 200))):
-        for c in range(10, 19, 2):
-            block(s, "Objects", f"Crop_{c}_{r}", c * T + 8, r * T + 12, 6, 6, (70, 150, 60),
-                  solid=False, top=4, top_color=top)
-
-    # Lamps along the road (glowing tops for the light/dark feel)
-    for i, x in enumerate((248, 480, 712)):
-        block(s, "Objects", f"Lamp{i + 1}", x, 252, 4, 14, (60, 55, 70), top=5, top_color=(255, 220, 120))
-    block(s, "Objects", "LowlandsSign", 836, 252, 28, 10, (120, 80, 45), "East")
-
-    for i, (x, y) in enumerate(((88, 88), (360, 72), (680, 80), (712, 392), (400, 472),
-                                (640, 456), (72, 392), (296, 200), (744, 200))):
-        s.node(f'[node name="Tree{i + 1}" parent="Objects" instance=ExtResource("9_tree")]', position=f"Vector2({x}, {y})")
-
-    npc(s, "Mira", 440, 152, (60, 120, 190), (60, 30, 20),
-        ["Oh! You're up early.", "My garden's all sky-lilies this year.", "Have you seen the bridge east? Nobody knows where it goes."])
-    npc(s, "Bram", 520, 336, (110, 130, 70), (150, 150, 150),
-        ["Fish don't bite up here. Too much wind.", "Your farm plot's ready for planting, you know."], wander=20)
-    npc(s, "Pip", 600, 216, (230, 160, 50), (200, 120, 40),
-        ["I saw slimes down in the south meadow!", "Race you to the bridge!"], wander=40)
-    slimes(s, ((584, 424), (680, 416)))
-
-    s.node('[node name="Exits" type="Node2D" parent="."]')
-    exit_area(s, "ToHouse", 192, 146, 14, 8, INTERIOR, "FromOutside")
-    exit_area(s, "ToFutureArea", 872, 272, 16, 128, FUTURE, "FromVillage")
-    spawns(s, {"Start": (192, 168), "FromHouse": (192, 168), "FromFutureArea": (832, 272)})
-    s.write("scenes/levels/spawn_village.tscn")
 
 
 def build_future_area():
@@ -344,6 +266,5 @@ if __name__ == "__main__":
     build_tiles_png()
     build_tileset()
     build_interior()
-    build_village()
     build_future_area()
     print("done", file=sys.stderr)
