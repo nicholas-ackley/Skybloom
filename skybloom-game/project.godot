@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 MenuSounds="*res://scripts/globals/menu_sounds.gd"
+GameScreen="*res://scripts/globals/game_screen.gd"
 MenuMusic="*res://scripts/globals/menu_music.gd"
 Inventory="*res://scripts/inventory/inventory.gd"
 QuestLog="*res://scripts/quests/quest_log.gd"
@@ -33,6 +34,7 @@ DialogBox="*res://scenes/dialog/dialog_box.tscn"
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/mode=4
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
