@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scenes/world/scene_exit.gd" id="7_exit"]
 [ext_resource type="AudioStream" path="res://assets/Sounds/door_open.wav" id="door_sound"]
 [ext_resource type="PackedScene" path="res://scenes/shops/blacksmith_goods.tscn" id="goods"]
+[ext_resource type="PackedScene" path="res://scenes/quests/class_board.tscn" id="class_board"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0"]
 size = Vector2(32, 8)
@@ -46,6 +47,9 @@ y_sort_enabled = true
 
 [node name="Player" parent="Objects" instance=ExtResource("player")]
 position = Vector2(128, 154)
+
+[node name="ClassBoard" parent="Objects" instance=ExtResource("class_board")]
+position = Vector2(120, 30)
 
 [node name="Forge" type="StaticBody2D" parent="Objects"]
 position = Vector2(48, 60)

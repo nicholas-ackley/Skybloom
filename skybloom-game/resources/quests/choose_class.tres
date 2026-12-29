@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="1_quest"]
+
+[resource]
+script = ExtResource("1_quest")
+id = "choose_class"
+title = "Choose a class"
+description = "There is a wooden board on the wall inside the blacksmith's, in the northeast of the village. Pick the class you want to focus on, or none at all."
+goal = "Choose on the board"
+goal_amount = 1

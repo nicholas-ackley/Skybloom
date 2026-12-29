@@ -105,6 +105,15 @@ text = "Rhen"
 clip_text = true
 horizontal_alignment = 1
 
+[node name="PlayerClass" type="Label" parent="Root/Window"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 102.0
+offset_right = 86.0
+offset_bottom = 114.0
+clip_text = true
+horizontal_alignment = 1
+
 [node name="ArmorGrid" type="GridContainer" parent="Root/Window"]
 layout_mode = 0
 offset_left = 80.0

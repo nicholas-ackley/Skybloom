@@ -5,7 +5,7 @@ extends InteractPrompt
 ##
 ## To change what a shop has, open its scene (blacksmith_goods.tscn or
 ## grocery_goods.tscn) and edit "Items" in the Inspector.
-## There is no money yet, so everything is free.
+## What an item costs is its "Price", in the item's own file in resources/items/.
 
 const WINDOW := preload("res://scenes/shops/shop_window.tscn")
 const ICON_SIZE := Vector2(16, 16)

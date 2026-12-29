@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/player_hud.gd" id="1_hud"]
 [ext_resource type="Texture2D" path="res://assets/UI/inventory/hotbar_panel.png" id="2_panel"]
 [ext_resource type="Script" path="res://scenes/ui/clock_hud.gd" id="3_clock"]
 [ext_resource type="Texture2D" path="res://assets/Placeholders/props/clock_face.png" id="4_face"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/quests/coin.png" id="5_coin"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
 texture = ExtResource("2_panel")
@@ -15,6 +16,17 @@ content_margin_left = 6.0
 content_margin_top = 6.0
 content_margin_right = 6.0
 content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_message"]
+texture = ExtResource("2_panel")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
 
 [node name="PlayerHUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -67,6 +79,23 @@ offset_bottom = 5.0
 mouse_filter = 2
 color = Color(0.36, 0.78, 0.3, 1)
 
+[node name="Coins" type="HBoxContainer" parent="Panel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="Panel/Rows/Coins"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_coin")
+
+[node name="Amount" type="Label" parent="Panel/Rows/Coins"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "0"
+
 [node name="Clock" type="PanelContainer" parent="."]
 anchors_preset = 1
 anchor_left = 1.0
@@ -110,3 +139,16 @@ theme_override_colors/font_color = Color(1, 0.92, 0.72, 1)
 theme_override_font_sizes/font_size = 8
 theme_override_constants/line_spacing = 0
 text = "8:00 AM"
+
+[node name="Message" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 8.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_message")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -12,6 +12,10 @@ extends Resource
 @export var goal: String
 ## How many times it has to be done
 @export_range(1, 999) var goal_amount: int = 1
+## For quests made of different things to do, like places to visit. They show as
+## a list that gets ticked off. Set Goal Amount to how many there are, and call
+## QuestLog.add_step(id, "the step") from your code. Leave empty for other goals.
+@export var steps: Array[String] = []
 ## Picking up this item counts towards the goal by itself.
 ## Leave empty for other goals and call QuestLog.add_progress(id) from your code.
 @export var goal_item: ItemData

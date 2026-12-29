@@ -74,6 +74,9 @@ func _show_picked() -> void:
 	var quest: QuestData = entry.quest
 	title_label.text = quest.title
 	description_label.text = quest.description
+	for step in quest.steps:
+		var mark := "x" if step in entry.steps_done else "  "
+		description_label.text += "\n[%s] %s" % [mark, step]
 	goal_label.text = "%s  %d/%d" % [quest.goal, entry.progress, quest.goal_amount]
 	if QuestLog.is_done(quest.id):
 		goal_label.text += "  Done!"
