@@ -8,6 +8,6 @@ script = ExtResource("1_note")
 id = "npc_pip"
 section = 3
 title = "Pip"
-text = "Always up for a race to the bridge. Pip saw the slimes in the south meadow."
+text = "Always up for a race to the airship port. Pip saw the slimes in the south meadow."
 icon = ExtResource("2_icon")
 hint = "Someone who runs around east of the square."

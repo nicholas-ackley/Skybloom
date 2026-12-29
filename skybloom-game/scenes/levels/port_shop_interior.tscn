@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/level.gd" id="level"]
+[ext_resource type="TileSet" path="res://tilesets/placeholder_tileset.tres" id="2_tiles"]
+[ext_resource type="PackedScene" uid="uid://cki8tavtw740x" path="res://scenes/characters/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scenes/world/placeholder_block.gd" id="6_block"]
+[ext_resource type="Script" path="res://scenes/world/placeholder_circle.gd" id="circle"]
+[ext_resource type="Script" path="res://scenes/world/scene_exit.gd" id="7_exit"]
+[ext_resource type="AudioStream" path="res://assets/Sounds/door_open.wav" id="door_sound"]
+[ext_resource type="PackedScene" path="res://scenes/shops/port_goods.tscn" id="goods"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0"]
+size = Vector2(32, 8)
+
+[node name="PortShopInterior" type="Node2D" node_paths=PackedStringArray("player")]
+script = ExtResource("level")
+player = NodePath("Objects/Player")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 800.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.063, 0.078, 0.094, 1)
+
+[node name="Floor" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAAIAAAAFAAAAAAACAAIAAAAFAAAAAAADAAIAAAAFAAAAAAAEAAIAAAAFAAAAAAAFAAIAAAAFAAAAAAAGAAIAAAAFAAAAAAAHAAIAAAAFAAAAAAAIAAIAAAAFAAAAAAAJAAIAAAAFAAAAAAAKAAIAAAAFAAAAAAALAAIAAAAFAAAAAAAMAAIAAAAFAAAAAAANAAIAAAAFAAAAAAAOAAIAAAAFAAAAAAABAAMAAAAFAAAAAAACAAMAAAAFAAAAAAADAAMAAAAFAAAAAAAEAAMAAAAFAAAAAAAFAAMAAAAFAAAAAAAGAAMAAAAFAAAAAAAHAAMAAAAFAAAAAAAIAAMAAAAFAAAAAAAJAAMAAAAFAAAAAAAKAAMAAAAFAAAAAAALAAMAAAAFAAAAAAAMAAMAAAAFAAAAAAANAAMAAAAFAAAAAAAOAAMAAAAFAAAAAAABAAQAAAAFAAAAAAACAAQAAAAFAAAAAAADAAQAAAAFAAAAAAAEAAQAAAAFAAAAAAAFAAQAAAAFAAAAAAAGAAQAAAAFAAAAAAAHAAQAAAAFAAAAAAAIAAQAAAAFAAAAAAAJAAQAAAAFAAAAAAAKAAQAAAAFAAAAAAALAAQAAAAFAAAAAAAMAAQAAAAFAAAAAAANAAQAAAAFAAAAAAAOAAQAAAAFAAAAAAABAAUAAAAFAAAAAAACAAUAAAAFAAAAAAADAAUAAAAFAAAAAAAEAAUAAAAFAAAAAAAFAAUAAAAFAAAAAAAGAAUAAAAFAAAAAAAHAAUAAAAFAAAAAAAIAAUAAAAFAAAAAAAJAAUAAAAFAAAAAAAKAAUAAAAFAAAAAAALAAUAAAAFAAAAAAAMAAUAAAAFAAAAAAANAAUAAAAFAAAAAAAOAAUAAAAFAAAAAAABAAYAAAAFAAAAAAACAAYAAAAFAAAAAAADAAYAAAAFAAAAAAAEAAYAAAAFAAAAAAAFAAYAAAAFAAAAAAAGAAYAAAAFAAAAAAAHAAYAAAAFAAAAAAAIAAYAAAAFAAAAAAAJAAYAAAAFAAAAAAAKAAYAAAAFAAAAAAALAAYAAAAFAAAAAAAMAAYAAAAFAAAAAAANAAYAAAAFAAAAAAAOAAYAAAAFAAAAAAABAAcAAAAFAAAAAAACAAcAAAAFAAAAAAADAAcAAAAFAAAAAAAEAAcAAAAFAAAAAAAFAAcAAAAFAAAAAAAGAAcAAAAFAAAAAAAHAAcAAAAFAAAAAAAIAAcAAAAFAAAAAAAJAAcAAAAFAAAAAAAKAAcAAAAFAAAAAAALAAcAAAAFAAAAAAAMAAcAAAAFAAAAAAANAAcAAAAFAAAAAAAOAAcAAAAFAAAAAAABAAgAAAAFAAAAAAACAAgAAAAFAAAAAAADAAgAAAAFAAAAAAAEAAgAAAAFAAAAAAAFAAgAAAAFAAAAAAAGAAgAAAAFAAAAAAAHAAgAAAAFAAAAAAAIAAgAAAAFAAAAAAAJAAgAAAAFAAAAAAAKAAgAAAAFAAAAAAALAAgAAAAFAAAAAAAMAAgAAAAFAAAAAAANAAgAAAAFAAAAAAAOAAgAAAAFAAAAAAABAAkAAAAFAAAAAAACAAkAAAAFAAAAAAADAAkAAAAFAAAAAAAEAAkAAAAFAAAAAAAFAAkAAAAFAAAAAAAGAAkAAAAFAAAAAAAHAAkAAAAFAAAAAAAIAAkAAAAFAAAAAAAJAAkAAAAFAAAAAAAKAAkAAAAFAAAAAAALAAkAAAAFAAAAAAAMAAkAAAAFAAAAAAANAAkAAAAFAAAAAAAOAAkAAAAFAAAAAAAHAAoAAAAFAAAAAAAIAAoAAAAFAAAAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Walls" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAABAAAAAAAGAAAAAAACAAAAAAAGAAAAAAADAAAAAAAGAAAAAAAEAAAAAAAGAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAGAAAAAAAIAAAAAAAGAAAAAAAJAAAAAAAGAAAAAAAKAAAAAAAGAAAAAAALAAAAAAAGAAAAAAAMAAAAAAAGAAAAAAANAAAAAAAGAAAAAAAOAAAAAAAGAAAAAAAPAAAAAAAGAAAAAAAAAAEAAAAGAAAAAAABAAEAAAAGAAAAAAACAAEAAAAGAAAAAAADAAEAAAAGAAAAAAAEAAEAAAAGAAAAAAAFAAEAAAAGAAAAAAAGAAEAAAAGAAAAAAAHAAEAAAAGAAAAAAAIAAEAAAAGAAAAAAAJAAEAAAAGAAAAAAAKAAEAAAAGAAAAAAALAAEAAAAGAAAAAAAMAAEAAAAGAAAAAAANAAEAAAAGAAAAAAAOAAEAAAAGAAAAAAAPAAEAAAAGAAAAAAAAAAIAAAAGAAAAAAAPAAIAAAAGAAAAAAAAAAMAAAAGAAAAAAAPAAMAAAAGAAAAAAAAAAQAAAAGAAAAAAAPAAQAAAAGAAAAAAAAAAUAAAAGAAAAAAAPAAUAAAAGAAAAAAAAAAYAAAAGAAAAAAAPAAYAAAAGAAAAAAAAAAcAAAAGAAAAAAAPAAcAAAAGAAAAAAAAAAgAAAAGAAAAAAAPAAgAAAAGAAAAAAAAAAkAAAAGAAAAAAAPAAkAAAAGAAAAAAAAAAoAAAAGAAAAAAABAAoAAAAGAAAAAAACAAoAAAAGAAAAAAADAAoAAAAGAAAAAAAEAAoAAAAGAAAAAAAFAAoAAAAGAAAAAAAGAAoAAAAGAAAAAAAJAAoAAAAGAAAAAAAKAAoAAAAGAAAAAAALAAoAAAAGAAAAAAAMAAoAAAAGAAAAAAANAAoAAAAGAAAAAAAOAAoAAAAGAAAAAAAPAAoAAAAGAAAAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="FloorDecor" type="Node2D" parent="."]
+
+[node name="Doormat" type="StaticBody2D" parent="FloorDecor"]
+position = Vector2(128, 174)
+script = ExtResource("6_block")
+size = Vector2(30, 10)
+color = Color(0.471, 0.353, 0.196, 1)
+solid = false
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Objects" instance=ExtResource("player")]
+position = Vector2(128, 154)
+
+[node name="ShelfLeft" type="StaticBody2D" parent="Objects"]
+position = Vector2(56, 48)
+script = ExtResource("6_block")
+size = Vector2(64, 14)
+color = Color(0.392, 0.259, 0.165, 1)
+label = "Shelf"
+
+[node name="ShelfRight" type="StaticBody2D" parent="Objects"]
+position = Vector2(200, 48)
+script = ExtResource("6_block")
+size = Vector2(64, 14)
+color = Color(0.392, 0.259, 0.165, 1)
+label = "Shelf"
+
+[node name="Counter" type="StaticBody2D" parent="Objects"]
+position = Vector2(128, 92)
+script = ExtResource("6_block")
+size = Vector2(96, 16)
+color = Color(0.549, 0.373, 0.227, 1)
+
+[node name="Goods" type="Node2D" parent="Objects/Counter"]
+position = Vector2(0, -8)
+
+[node name="ShopGoods" parent="Objects/Counter/Goods" instance=ExtResource("goods")]
+
+[node name="CrateTop" type="StaticBody2D" parent="Objects"]
+position = Vector2(34, 118)
+script = ExtResource("6_block")
+size = Vector2(20, 18)
+color = Color(0.549, 0.373, 0.227, 1)
+label = "Box"
+
+[node name="CrateBottom" type="StaticBody2D" parent="Objects"]
+position = Vector2(34, 150)
+script = ExtResource("6_block")
+size = Vector2(20, 18)
+color = Color(0.549, 0.373, 0.227, 1)
+label = "Box"
+
+[node name="Barrel" type="Node2D" parent="Objects"]
+position = Vector2(226, 146)
+script = ExtResource("circle")
+radius = 9.0
+color = Color(0.392, 0.259, 0.165, 1)
+solid = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(128, 92)
+zoom = Vector2(1.7, 1.7)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ToVillage" type="Area2D" parent="Exits"]
+position = Vector2(128, 182)
+script = ExtResource("7_exit")
+target_scene = "res://scenes/levels/spawn_village.tscn"
+target_spawn = "FromPortShop"
+sound = ExtResource("door_sound")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ToVillage"]
+shape = SubResource("RectangleShape2D_0")
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="FromOutside" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(128, 154)

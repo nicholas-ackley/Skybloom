@@ -93,6 +93,14 @@ ROOMS = {
         ("Basket", 56, 108, 14, (190, 145, 85), "Basket"),
         ("Crate", 224, 138, 16, 14, DARK_WOOD, ""),
     ]),
+    "port_shop": dict(tiles=(16, 11), spawn="FromPortShop", goods="port_goods", things=[
+        ("ShelfLeft", 56, 48, 64, 14, DARK_WOOD, "Shelf"),
+        ("ShelfRight", 200, 48, 64, 14, DARK_WOOD, "Shelf"),
+        ("Counter", 128, 92, 96, 16, WOOD, ""),
+        ("CrateTop", 34, 118, 20, 18, WOOD, "Box"),
+        ("CrateBottom", 34, 150, 20, 18, WOOD, "Box"),
+        ("Barrel", 226, 146, 9, DARK_WOOD, ""),
+    ]),
 }
 
 

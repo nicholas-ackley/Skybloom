@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bncwygnaey7sc"
-path="res://.godot/imported/bridge.png-067087d99035a9c185dae9bbc6133100.ctex"
+uid="uid://c03bqtlokrioi"
+path="res://.godot/imported/barrel.png-d87c4183f6c6df7bb746d22531474d3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Placeholders/map/bridge.png"
-dest_files=["res://.godot/imported/bridge.png-067087d99035a9c185dae9bbc6133100.ctex"]
+source_file="res://assets/Placeholders/port/barrel.png"
+dest_files=["res://.godot/imported/barrel.png-d87c4183f6c6df7bb746d22531474d3f.ctex"]
 
 [params]
 

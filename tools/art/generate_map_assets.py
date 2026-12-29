@@ -123,11 +123,16 @@ def pond(d):  # a fish
     d.point((4, 6), fill=OUTLINE)
 
 
-def bridge(d):
-    d.rectangle([1, 7, 14, 10], fill=WOOD)
-    for x in (1, 5, 10, 14):
-        d.rectangle([x, 3, x, 10], fill=WOOD_DARK)
-    d.line([1, 4, 14, 4], fill=WOOD_DARK)
+def airship(d):
+    d.ellipse([1, 1, 14, 8], fill=RED)
+    d.rectangle([2, 4, 13, 5], fill=YELLOW)
+    d.polygon([(3, 11), (13, 11), (11, 14), (5, 14)], fill=WOOD)
+
+
+def port_shop(d):  # a crate
+    d.rectangle([2, 3, 13, 14], fill=WOOD)
+    d.line([3, 13, 12, 4], fill=YELLOW)
+    d.rectangle([2, 3, 13, 14], outline=WOOD_DARK)
 
 
 def skull(d):
@@ -243,7 +248,7 @@ def main():
     icon("home", house(RED))
     icon("friends_house", house(GREEN))
     for paint in (inn, bar, blacksmith, clothing, grocery, alchemist, balloon, square,
-                  farm, pond, bridge, skull, star, person, folded_map, book, unknown,
+                  farm, pond, airship, port_shop, skull, star, person, folded_map, book, unknown,
                   you_are_here, slime):
         icon(paint.__name__, paint)
     icon("key_arrows", key(KEY_ARROWS))

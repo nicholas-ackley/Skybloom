@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/port/airship.gd" id="airship"]
+[ext_resource type="Script" path="res://scenes/port/gangway.gd" id="gangway"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/port/airship.png" id="ship_art"]
+[ext_resource type="Texture2D" path="res://assets/Placeholders/port/propeller.png" id="propeller_art"]
+[ext_resource type="PackedScene" path="res://scenes/components/interact_prompt.tscn" id="prompt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hull"]
+size = Vector2(110, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(44, 34)
+
+[node name="Airship" type="StaticBody2D"]
+script = ExtResource("airship")
+
+[node name="Body" type="Node2D" parent="."]
+
+[node name="Bobbing" type="Node2D" parent="Body"]
+
+[node name="Propeller" type="Sprite2D" parent="Body/Bobbing"]
+position = Vector2(-70, -24)
+texture = ExtResource("propeller_art")
+hframes = 4
+
+[node name="Smoke" type="CPUParticles2D" parent="Body/Bobbing"]
+position = Vector2(-31, -62)
+amount = 14
+lifetime = 1.8
+speed_scale = 0.5
+local_coords = false
+direction = Vector2(-0.4, -1)
+spread = 12.0
+gravity = Vector2(-10, -6)
+initial_velocity_min = 8.0
+initial_velocity_max = 16.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.93, 0.93, 0.95, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Body/Bobbing"]
+texture = ExtResource("ship_art")
+offset = Vector2(0, -71)
+
+[node name="Gangway" type="Node2D" parent="Body/Bobbing"]
+position = Vector2(0, -7)
+script = ExtResource("gangway")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_hull")
+
+[node name="Foot" type="Marker2D" parent="."]
+position = Vector2(0, 32)
+
+[node name="InteractPrompt" parent="Foot" instance=ExtResource("prompt")]
+action = "Board the airship"
+
+[node name="CollisionShape2D" parent="Foot/InteractPrompt" index="0"]
+shape = SubResource("RectangleShape2D_reach")
+
+[editable path="Foot/InteractPrompt"]
