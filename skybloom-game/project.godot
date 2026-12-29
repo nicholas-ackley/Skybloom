@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+MenuSounds="*res://scripts/globals/menu_sounds.gd"
 MenuMusic="*res://scripts/globals/menu_music.gd"
 Inventory="*res://scripts/inventory/inventory.gd"
 QuestLog="*res://scripts/quests/quest_log.gd"

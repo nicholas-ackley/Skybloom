@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/island_music.gd" id="1_music"]
+[ext_resource type="AudioStream" path="res://assets/Music/Island/Contemplation.ogg" id="2_song"]
+
+[node name="IslandMusic" type="AudioStreamPlayer"]
+process_mode = 3
+stream = ExtResource("2_song")
+volume_db = -8.0
+script = ExtResource("1_music")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true

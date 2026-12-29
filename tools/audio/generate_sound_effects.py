@@ -1,4 +1,4 @@
-"""Generates the placeholder sound effects: bow, arrow, slime, doors, leaves, fire and fishing.
+"""Generates the placeholder sound effects: bow, arrow, slime, doors, leaves, fire, fishing and menus.
 
 Run from the repo root:  python3 tools/audio/generate_sound_effects.py
 Writes WAVs into skybloom-game/assets/Sounds/. Needs numpy.
@@ -165,6 +165,19 @@ def water_plop():
     return bubble + 0.22 * spray / spray.std() * np.exp(-t * 14)
 
 
+def menu_click():
+    """An 8-bit blip: a square wave that jumps up a note."""
+    t = times(0.07)
+    square = np.sign(tone(np.where(t < 0.025, 660, 990)))
+    return np.round(square * np.exp(-t * 45) * 8) / 8  # few volume steps, like an old console
+
+
+def menu_hover():
+    """A light, low pop."""
+    t = times(0.06)
+    return tone(200 + 180 * np.exp(-t * 60)) * np.exp(-t * 70) * np.clip(t / 0.003, 0, 1)
+
+
 if __name__ == "__main__":
     save("bow_draw.wav", bow_draw(), 0.35)
     save("bow_release.wav", bow_release(), 0.7)
@@ -177,3 +190,5 @@ if __name__ == "__main__":
     save("fire_crackle.wav", fire_crackle(), 0.4, loops=True)
     save("pole_cast.wav", pole_cast(), 0.35)
     save("water_plop.wav", water_plop(), 0.5)
+    save("menu_click.wav", menu_click(), 0.4)
+    save("menu_hover.wav", menu_hover(), 0.5)
